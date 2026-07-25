@@ -1,0 +1,181 @@
+/* ============================================================
+   HP_ART — Reset & Base Styles
+   Author: Hirusha Praveen
+   Description: Normalize browser styles, remove default margins,
+   and establish a consistent baseline.
+   ============================================================ */
+
+/* ----- Box Sizing ----- */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ----- HTML & Body ----- */
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--color-black);
+    color: var(--color-white);
+    line-height: var(--line-height-body);
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+}
+
+/* ----- Selection ----- */
+::selection {
+    background: var(--color-cyan);
+    color: var(--color-black);
+}
+
+::-moz-selection {
+    background: var(--color-cyan);
+    color: var(--color-black);
+}
+
+/* ----- Scrollbar ----- */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-black);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-cyan);
+    border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-blue);
+}
+
+/* ----- Headings ----- */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-heading);
+    color: var(--color-white);
+}
+
+/* ----- Paragraphs ----- */
+p {
+    margin-bottom: var(--sp-4);
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
+
+/* ----- Links ----- */
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--color-cyan);
+}
+
+a:focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* ----- Lists ----- */
+ul, ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* ----- Images ----- */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ----- Forms ----- */
+input,
+textarea,
+select,
+button {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    border: none;
+    background: none;
+    outline: none;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* ----- Tables ----- */
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+/* ----- Blockquote ----- */
+blockquote {
+    quotes: none;
+}
+
+blockquote::before,
+blockquote::after {
+    content: '';
+}
+
+/* ----- Address ----- */
+address {
+    font-style: normal;
+}
+
+/* ----- Horizontal Rule ----- */
+hr {
+    border: 0;
+    height: 1px;
+    background: var(--glass-border);
+    margin: var(--sp-7) 0;
+}
+
+/* ----- Hidden / Visually Hidden ----- */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* ----- Reduced Motion ----- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

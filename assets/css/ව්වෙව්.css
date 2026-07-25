@@ -1,0 +1,26 @@
+:root {
+
+    /* Brand Colors */
+    --color-black: #08090D;
+    --color-surface: #12141A;
+
+    /* Primary */
+    --color-blue: #FF8A00;
+
+    /* Secondary */
+    --color-purple: #FFB000;
+
+    /* Accent */
+    --color-cyan: #FFD54A;
+
+    --color-white: #FFFFFF;
+
+    --color-gray: #C3C8D4;
+    --color-gray-muted: #7B8395;
+
+    /* Semantic */
+    --color-success: #00E676;
+    --color-error: #FF4D6D;
+    --color-warning: #FFC107;
+
+}

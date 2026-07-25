@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio — HP_ART | Graphic Design Projects</title>
+    <meta name="description" content="Explore the portfolio of Hirusha Praveen — logo design, brand identity, print design, packaging, and digital projects. 12+ curated works." />
+    <meta name="keywords" content="graphic design portfolio, logo design, brand identity, print design, packaging design, Sri Lankan designer, HP_ART" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hp-art.com/portfolio.html" />
+    <meta property="og:title" content="Portfolio — HP_ART | Graphic Design Projects" />
+    <meta property="og:description" content="Explore 12+ curated graphic design projects by Hirusha Praveen — logo design, brand identity, print, packaging, and digital." />
+    <meta property="og:image" content="https://hp-art.com/assets/images/og-images/og-portfolio.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="HP_ART" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@hp_art" />
+    <meta name="twitter:creator" content="@hp_art" />
+    <meta name="twitter:title" content="Portfolio — HP_ART | Graphic Design Projects" />
+    <meta name="twitter:description" content="Explore 12+ curated graphic design projects by Hirusha Praveen — logo design, brand identity, print, packaging, and digital." />
+    <meta name="twitter:image" content="https://hp-art.com/assets/images/og-images/og-portfolio.jpg" />
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://hp-art.com/portfolio.html" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="assets/images/favicon/site.webmanifest" />
+
+    <!-- Google Fonts Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Critical CSS -->
+    <style>
+        /* Critical: Prevent flash of unstyled content, ensure loading screen shows */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0B0B0F;
+            color: #FFFFFF;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0B0B0F;
+            transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                visibility 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: opacity, visibility;
+        }
+        .loader--hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .loader__content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            padding: 48px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+        }
+        .loader__logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 2.8rem;
+            color: #FFFFFF;
+            letter-spacing: -0.02em;
+            animation: logoPulse 2.4s ease-in-out infinite;
+        }
+        .loader__logo-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #8A5CFF, #4F8CFF);
+            color: #FFFFFF;
+            font-size: 1.5rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .loader__logo-sub {
+            font-weight: 400;
+            color: #B8BCCB;
+            font-size: 0.9rem;
+        }
+        .loader__progress {
+            width: 100%;
+            max-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        .loader__progress-bar {
+            width: 100%;
+            height: 3px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            overflow: hidden;
+        }
+        .loader__progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #00E5FF, #4F8CFF, #8A5CFF);
+            background-size: 300% 100%;
+            animation: progressGradient 2s ease-in-out infinite;
+            transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        @keyframes progressGradient {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+        @keyframes logoPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.85; transform: scale(0.98); }
+        }
+        .loader__progress-text {
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 0.8rem;
+            color: #6A6A8A;
+            letter-spacing: 0.06em;
+            font-variant-numeric: tabular-nums;
+        }
+        .loader__progress-text .percentage {
+            color: #00E5FF;
+            font-weight: 600;
+        }
+        .loader__status {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            color: #6A6A8A;
+            min-height: 24px;
+        }
+        .loader__status .highlight {
+            color: #00E5FF;
+            font-weight: 500;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .loader__logo,
+            .loader__progress-fill {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+            .loader__progress-fill {
+                transition-duration: 0.01ms !important;
+            }
+        }
+        .skip-link {
+            position: absolute;
+            top: -100%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 24px;
+            background: #00E5FF;
+            color: #0B0B0F;
+            border-radius: 0 0 8px 8px;
+            z-index: 10000;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            text-decoration: none;
+            transition: top 0.2s;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+    </style>
+
+    <!-- Non-critical CSS (async load) -->
+    <link rel="preload" as="style" href="assets/css/style.css" onload="this.rel='stylesheet'" />
+    <noscript>
+        <link rel="stylesheet" href="assets/css/style.css" />
+    </noscript>
+
+</head>
+<body>
+
+    <!-- ============================================================
+    SKIP LINK
+    ============================================================ -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- ============================================================
+    LOADING SCREEN
+    ============================================================ -->
+    <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Page loading">
+        <div class="loader__content">
+            <div class="loader__logo" aria-hidden="true">
+                <span class="loader__logo-icon">✦</span>
+                HP_ART
+                <span class="loader__logo-sub">| Hirusha</span>
+            </div>
+            <div class="loader__progress">
+                <div class="loader__progress-bar">
+                    <div class="loader__progress-fill" id="progressFill"></div>
+                </div>
+                <div class="loader__progress-text">
+                    Loading <span class="percentage" id="progressText">0%</span>
+                </div>
+            </div>
+            <div class="loader__status" id="statusMessage">
+                <span class="highlight">✦</span> Preparing the experience...
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    PAGE CONTENT
+    ============================================================ -->
+    <div id="main-content">
+
+        <!-- ============================================================
+        NAVBAR
+        ============================================================ -->
+        <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+            <div class="container navbar__inner">
+                <a href="index.html" class="navbar__logo" aria-label="HP_ART — Homepage">
+                    <img 
+                    src="assets/images/logo.png" 
+                    alt="HP ART Logo" 
+                    class="navbar__logo-image" 
+                    width="40" 
+                    height="40"
+                    aria-hidden="true">
+                    HP ART
+                    <span class="navbar__logo-sub">| Creative Graphic Designer</span>
+                </a>
+
+                <button class="navbar__toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </button>
+
+                <ul class="navbar__links" id="navLinks" role="menubar">
+                    <li role="none"><a href="index.html" class="navbar__link" role="menuitem">Home</a></li>
+                    <li role="none"><a href="about.html" class="navbar__link" role="menuitem">About</a></li>
+                    <li role="none"><a href="portfolio.html" class="navbar__link navbar__link--active" role="menuitem" aria-current="page">Portfolio</a></li>
+                    <li role="none"><a href="services.html" class="navbar__link" role="menuitem">Services</a></li>
+                    <li role="none"><a href="contact.html" class="navbar__link navbar__link--cta" role="menuitem">
+                            <i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Let's Talk
+                        </a></li>
+                </ul>
+            </div>
+
+            <!-- Mobile Menu Overlay -->
+            <div class="navbar__mobile-overlay" id="mobileOverlay" aria-hidden="true"></div>
+
+            <!-- Mobile Menu Panel -->
+            <div class="navbar__mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-labelledby="mobileMenuHeading">
+                <h2 id="mobileMenuHeading" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0;">
+                    Mobile Navigation Menu
+                </h2>
+                <a href="index.html" class="navbar__mobile-link" aria-current="page">
+                    <i class="fa-regular fa-house" aria-hidden="true"></i> Home
+                </a>
+                <a href="about.html" class="navbar__mobile-link">
+                    <i class="fa-regular fa-user" aria-hidden="true"></i> About
+                </a>
+                <a href="portfolio.html" class="navbar__mobile-link navbar__mobile-link--active">
+                    <i class="fa-regular fa-grid-2" aria-hidden="true"></i> Portfolio
+                </a>
+                <a href="services.html" class="navbar__mobile-link">
+                    <i class="fa-regular fa-list" aria-hidden="true"></i> Services
+                </a>
+                <a href="contact.html" class="navbar__mobile-link navbar__mobile-link--cta">
+                    <i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Let's Talk
+                </a>
+                <p class="navbar__mobile-close-hint">
+                    <i class="fa-regular fa-keyboard" aria-hidden="true"></i>
+                    Press <kbd>Esc</kbd> to close
+                </p>
+            </div>
+        </nav>
+
+        <!-- ============================================================
+        PORTFOLIO HERO
+        ============================================================ -->
+        <section class="portfolio-hero" id="portfolio-hero" aria-label="Portfolio page hero">
+            <div class="portfolio-hero__aurora" aria-hidden="true">
+                <div class="portfolio-hero__aurora-layer portfolio-hero__aurora-layer--1"></div>
+                <div class="portfolio-hero__aurora-layer portfolio-hero__aurora-layer--2"></div>
+                <div class="portfolio-hero__aurora-layer portfolio-hero__aurora-layer--3"></div>
+            </div>
+
+            <div class="container">
+                <div class="portfolio-hero__inner">
+                    <div class="portfolio-hero__badge reveal">
+                        <span class="portfolio-hero__badge-dot" aria-hidden="true"></span>
+                        Curated Collection
+                    </div>
+
+                    <h1 class="portfolio-hero__title reveal reveal--delay-1">
+                        Selected <span class="highlight">Works</span>
+                    </h1>
+
+                    <p class="portfolio-hero__subtitle reveal reveal--delay-2">
+                        A curated collection of brand stories, visual identities, and creative
+                        projects I've crafted for ambitious clients around the world.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        PORTFOLIO CONTENT
+        ============================================================ -->
+        <section class="section section--alt" id="portfolio-content" aria-label="Portfolio grid">
+            <div class="container">
+
+                <!-- ============================================================
+                CONTROLS: Filters + Search
+                ============================================================ -->
+                <div class="portfolio-controls reveal">
+                    <div class="portfolio-filters" role="tablist" aria-label="Filter portfolio projects">
+                        <button class="filter-btn filter-btn--active" role="tab" aria-selected="true"
+                        data-filter="all" id="filter-all">
+                        All
+                        <span class="count">12</span>
+                    </button>
+                    <button class="filter-btn" role="tab" aria-selected="false"
+                    data-filter="branding" id="filter-branding">
+                    Branding
+                    <span class="count">4</span>
+                </button>
+                <button class="filter-btn" role="tab" aria-selected="false"
+                data-filter="logo" id="filter-logo">
+                Logo
+                <span class="count">3</span>
+            </button>
+            <button class="filter-btn" role="tab" aria-selected="false"
+            data-filter="print" id="filter-print">
+            Print
+            <span class="count">2</span>
+        </button>
+        <button class="filter-btn" role="tab" aria-selected="false"
+        data-filter="digital" id="filter-digital">
+        Digital
+        <span class="count">2</span>
+    </button>
+    <button class="filter-btn" role="tab" aria-selected="false"
+    data-filter="packaging" id="filter-packaging">
+    Packaging
+    <span class="count">1</span>
+</button>
+</div>
+
+<div class="portfolio-search" role="search">
+    <i class="fa-regular fa-magnifying-glass portfolio-search__icon" aria-hidden="true"></i>
+    <input
+    type="text"
+    class="portfolio-search__input"
+    id="searchInput"
+    placeholder="Search projects..."
+    aria-label="Search portfolio projects"
+    autocomplete="off"
+    />
+    <button class="portfolio-search__clear" id="searchClear" aria-label="Clear search">
+        <i class="fa-regular fa-xmark" aria-hidden="true"></i>
+    </button>
+</div>
+</div>
+
+<!-- ============================================================
+PORTFOLIO GRID — 12 Projects
+============================================================ -->
+<div class="portfolio-grid" id="portfolioGrid" role="list">
+
+    <!-- Project 1: Branding (Large) -->
+    <article class="portfolio-card portfolio-card--large reveal reveal--delay-1"
+    data-categories="branding" data-title="NovaTech – Brand Identity" data-search="novatech brand identity fintech">
+    <div class="portfolio-card__image-wrapper">
+        <img
+        class="portfolio-card__image"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'%3E%3Crect width='800' height='500' fill='%2315151C'/%3E%3Ctext x='400' y='250' font-family='Space Grotesk' font-weight='700' font-size='32' fill='%234F8CFF' text-anchor='middle' dominant-baseline='central'%3ENovaTech%3C/text%3E%3C/svg%3E"
+        data-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'%3E%3Crect width='800' height='500' fill='%230B0B0F'/%3E%3Ctext x='400' y='250' font-family='Space Grotesk' font-weight='700' font-size='32' fill='%234F8CFF' text-anchor='middle' dominant-baseline='central'%3ENovaTech%3C/text%3E%3C/svg%3E"
+        alt="NovaTech brand identity project — fintech branding"
+        loading="lazy"
+        />
+        <div class="portfolio-card__placeholder" aria-hidden="true">
+            <i class="fa-regular fa-building"></i>
+        </div>
+        <div class="portfolio-card__overlay" aria-hidden="true"></div>
+    </div>
+    <div class="portfolio-card__content">
+        <span class="portfolio-card__category">Branding</span>
+        <h3 class="portfolio-card__title">NovaTech – Brand Identity</h3>
+        <p class="portfolio-card__description">Complete visual system for a fintech startup entering the AI space.</p>
+        <a href="project-detail.html?project=novatech" class="portfolio-card__btn" aria-label="View NovaTech case study">
+            View Case Study <i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+        </a>
+    </div>
+</article>
+
+<!-- Project 2: Branding (Medium) -->
+<article class="portfolio-card portfolio-card--medium reveal reveal--delay-2"
+data-categories="branding" data-title="AstraZen – Rebrand" data-search="astrazen rebrand tech transformation">
+<div class="portfolio-card__image-wrapper">
+    <img
+    class="portfolio-card__image"
+    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%2315151C'/%3E%3Ctext x='200' y='200' font-family='Space Grotesk' font-weight='700' font-size='24' fill='%238A5CFF' text-anchor='middle' dominant-baseline='central'%3EAstraZen%3C/text%3E%3C/svg%3E"
+    data-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%230B0B0F'/%3E%3Ctext x='200' y='200' font-family='Space Grotesk' font-weight='700' font-size='24' fill='%238A5CFF' text-anchor='middle' dominant-baseline='central'%3EAstraZen%3C/text%3E%3C/svg%3E"
+    alt="AstraZen rebranding project"
+    loading="lazy"
+    />
+    <div class="portfolio-card__placeholder" aria-hidden="true">
+        <i class="fa-regular fa-rocket"></i>
+    </div>
+    <div class="portfolio-card__overlay" aria-hidden="true"></div>
+</div>
+<div class="portfolio-card__content">
+    <span class="portfolio-card__category">Branding</span>
+    <h3 class="portfolio-card__title">AstraZen – Rebrand</h3>
+    <p class="portfolio-card__description">Modern, future-ready brand identity for a legacy tech company.</p>
+    <a href="project-detail.html?project=astrazen" class="portfolio-card__btn" aria-label="View AstraZen case study">
+        View Case Study <i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+    </a>
+</div>
+</article>
+
+<!-- Project 3: Logo (Medium) -->
+<article class="portfolio-card portfolio-card--medium reveal reveal--delay-2"
+data-categories="logo" data-title="Verdant – Organic Skincare" data-search="verdant organic skincare logo nature">
+<div class="portfolio-card__image-wrapper">
+    <img
+    class="portfolio-card__image"
+    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%2315151C'/%3E%3Ctext x='200' y='200' font-family='Space Grotesk' font-weight='700' font-size='22' fill='%2300E5FF' text-anchor='middle' dominant-baseline='central'%3EVerdant%3C/text%3E%3C/svg%3E"
+    data-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%230B0B0F'/%3E%3Ctext x='200' y='200' font-family='Space Grotesk' font-weight='700' font-size='22' fill='%2300E5FF' text-anchor='middle' dominant-baseline='central'%3EVerdant%3C/text%3E%3C/svg%3E"
+    alt="Verdant organic skincare logo"
+    loading="lazy"
+    />
+    <div class="portfolio-card__placeholder" aria-hidden="true">
+        <i class="fa-regular fa-leaf"></i>
+    </div>
+    <div class="portfolio-card__overlay" aria-hidden="true"></div>
+</div>
+<div class="portfolio-card__content">
+    <span class="portfolio-card__category">Logo</span>
+    <h3 class="portfolio-card__title">Verdant – Organic Skincare</h3>
+    <p class="portfolio-card__description">Minimalist, nature-inspired logo for a premium organic brand.</p>
+    <a href="project-detail.html?project=verdant" class="portfolio-card__btn" aria-label="View Verdant case study">
+        View Case Study <i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+    </a>
+</div>
+</article>
+
+<!-- Project 4: Branding (Small) -->
+<article class="portfolio-card portfolio-card--small reveal reveal--delay-3"
+data-categories="branding" data-title="Lumina – Brand System" data-search="lumina brand system tech startup">
+<div class="portfolio-card__image-wrapper">
+    <img
+    class="portfolio-card__image"
+    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%2315151C'/%3E%3Ctext x='200' y='200' font-family='Space Grotesk' font-weight='700' font-size='20' fill='%234F8CFF' text-anchor='middle' dominant-baseline='central'%3ELumina%3C/text%3E%3C/svg%3E"
+    data-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%230B0B0F'/%3E%3Ctext x='200' y='200' font-family='Space Grotesk' font-weight='700' font-size='20' fill='%234F8CFF' text-anchor='middle' dominant-baseline='central'%3ELumina%3C/text%3E%3C/svg%3E"
+    alt="Lumina brand system"
+    loading="lazy"
+    />
+    <div class="portfolio-card__placeholder" aria-hidden="true">
+        <i class="fa-regular fa-sun"></i>
+    </div>
+    <div class="portfolio-card__overlay" aria-hidden="true"></div>
+</div>
+<div class="portfolio-card__content">
+    <span class="portfolio-card__category">Branding</span>
+    <h3 class="portfolio-card__title">Lumina – Brand System</h3>
+    <p class="portfolio-card__description">Full brand system for a clean energy startup.</p>
+    <a href="project-detail.html?project=lumina" class="portfolio-card__btn" aria-label="View Lumina case study">
+        View Case Study <i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+    </a>
+</div>
+</article>
+
+<!-- Project 5: Logo (Small) -->
+<article class="portfolio-card portfolio-card--small reveal reveal--delay-3"
+data-categories="logo" data-title="Zenith – Logo Design" data-search="zenith logo modern tech">
+<div class="portfolio-card__image-wrapper">
+    <img
+    class="portfolio-card__image"
+    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%2315151C'/%3E%3Ctext x='200' y='200' font-family='Space Grotesk' font-weight='700' font-size='20' fill='%238A5CFF' text-anchor='middle' dominant-baseline='central'%3EZenith%3C/text%3E%3C/svg%3E"
+    data-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%230B0B0F'/%3E%3Ctext x='200' y='200' font-family='Space Grotesk' font-weight='700' font-size='20' fill='%238A5CFF' text-anchor='middle' dominant-baseline='central'%3EZenith%3C/text%3E%3C/svg%3E"
+    alt="Zenith logo design"
+    loading="lazy"
+    />
+    <div class="portfolio-card__placeholder" aria-hidden="true">
+        <i class="fa-regular fa-crown"></i>
+    </div>
+    <div class="portfolio-card__overlay" aria-hidden="true"></div>
+</div>
+<div class="portfolio-card__content">
+    <span class="portfolio-card__category">Logo</span>
+    <h3 class="portfolio-card__title">Zenith – Logo Design</h3>
+    <p class="portfolio-card__description">Modern, geometric logo for a premium tech brand.</p>
+    <a href="project-detail.html?project=zenith" class="portfolio-card__btn" aria-label="View Zenith case study">
+        View Case Study <i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+    </a>
+</div>
+</article>
+
+<!-- Project 6: Logo (Small) -->
+<article class="portfolio-card portfolio-card--small reveal reveal--delay-4"
+data-categories="logo" data-title="Pulse – Logo Design" data-search="pulse logo health wellness">
+<div class="portfolio-card__image-wrapper">
+    <img
+    class="portfolio-card__image"
+    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%2315151C'/%3E%3Ctext x='200' y='200' font-family='Space Grotesk' font-weight='700' font-size='20' fill='%2300E5FF' text-anchor='middle' dominant-baseline='central'%3EPulse%3C/text%3E%3C/svg%3E"
+    data-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%230B0B0F'/%3E%3Ctext x='200' y='200' font-family='Space Grotesk' font-weight='700' font-size='20' fill='%2300E5FF' text-anchor='middle' dominant-baseline='central'%3EPulse%3C/text%3E%3C/svg%3E"
+    alt="Pulse logo design"
+    loading="lazy"
+    />
+    <div class="portfolio-card__placeholder" aria-hidden="true">
+        <i class="fa-regular fa-heart-pulse"></i>
+    </div>
+    <div class="portfolio-card__overlay" aria-hidden="true"></div>
+</div>
+<div class="portfolio-card__content">
+    <span class="portfolio-card__category">Logo</span>
+    <h3 class="portfolio-card__title">Pulse – Logo Design</h3>
+    <p class="portfolio-card__description">Dynamic logo for a health & wellness platform.</p>
+    <a href="project-detail.html?project=pulse" class="portfolio-card__btn" aria-label="View Pulse case study">
+        View Case Study <i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+    </a>
+</div>
+</article>
+
+<!-- Project 7: Print (Medium) -->
+<article class="portfolio-card portfolio-card--medium reveal reveal--delay-3"
+data-categories="print" data-title="CityMag – Editorial Design" data-search="citymag editorial magazine print">
+<div class="portfolio-card__image-wrapper">
+    <img
+    class="portfolio-card__image"
+    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%2315151C'/%3E%3Ctext x='200' y='200' font-family='Space Grotesk' font-weight='700' font-size='20' fill='%23B8BCCB' text-anchor='middle' dominant-baseline='central'%3ECityMag%3C/text%3E%3C/svg%3E"
+    data-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%230B0B0F'/%3E%3Ctext x='200' y='200' font-family='Space Grotesk' font-weight='700' font-size='20' fill='%23B8BCCB' text-anchor='middle' dominant-baseline='central'%3ECityMag%3C/text%3E%3C/svg%3E"
+    alt="CityMag editorial design"
+    loading="lazy"
+    />
+    <div class="portfolio-card__placeholder" aria-hidden="true">
+        <i class="fa-regular fa-newspaper"></i>
+    </div>
+    <div class="portfolio-card__overlay" aria-hidden="true"></div>
+</div>
+<div class="portfolio-card__content">
+    <span class="portfolio-card__category">Print</span>
+    <h3 class="portfolio-card__title">CityMag – Editorial Design</h3>
+    <p class="portfolio-card__description">Clean, modern editorial layouts for a lifestyle magazine.</p>
+    <a href="project-detail.html?project=citymag" class="portfolio-card__btn" aria-label="View CityMag case study">
+        View Case Study <i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+    </a>
+</div>
+</article>
+
+<!-- Project 8: Print (Small) -->
+<article class="portfolio-card portfolio-card--small reveal reveal--delay-4"
+data-categories="print" data-title="Heritage – Brochure Design" data-search="heritage brochure print luxury">
+<div class="portfolio-card__image-wrapper">
+    <img
+    class="portfolio-card__image"
+    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%2315151C'/%3E%3Ctext x='200' y='200' font-family='Space Grotesk' font-weight='700' font-size='18' fill='%238A5CFF' text-anchor='middle' dominant-baseline='central'%3EHeritage%3C/text%3E%3C/svg%3E"
+    data-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%230B0B0F'/%3E%3Ctext x='200' y='200' font-family='Space Grotesk' font-weight='700' font-size='18' fill='%238A5CFF' text-anchor='middle' dominant-baseline='central'%3EHeritage%3C/text%3E%3C/svg%3E"
+    alt="Heritage brochure design"
+    loading="lazy"
+    />
+    <div class="portfolio-card__placeholder" aria-hidden="true">
+        <i class="fa-regular fa-book"></i>
+    </div>
+    <div class="portfolio-card__overlay" aria-hidden="true"></div>
+</div>
+<div class="portfolio-card__content">
+    <span class="portfolio-card__category">Print</span>
+    <h3 class="portfolio-card__title">Heritage – Brochure Design</h3>
+    <p class="portfolio-card__description">Luxury brochure design for a heritage brand.</p>
+    <a href="project-detail.html?project=heritage" class="portfolio-card__btn" aria-label="View Heritage case study">
+        View Case Study <i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+    </a>
+</div>
+</article>
+
+<!-- Project 9: Digital (Medium) -->
+<article class="portfolio-card portfolio-card--medium reveal reveal--delay-4"
+data-categories="digital" data-title="FinTrack – UI Design" data-search="fintrack ui design finance app">
+<div class="portfolio-card__image-wrapper">
+    <img
+    class="portfolio-card__image"
+    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%2315151C'/%3E%3Ctext x='200' y='200' font-family='Space Grotesk' font-weight='700' font-size='20' fill='%234F8CFF' text-anchor='middle' dominant-baseline='central'%3EFinTrack%3C/text%3E%3C/svg%3E"
+    data-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%230B0B0F'/%3E%3Ctext x='200' y='200' font-family='Space Grotesk' font-weight='700' font-size='20' fill='%234F8CFF' text-anchor='middle' dominant-baseline='central'%3EFinTrack%3C/text%3E%3C/svg%3E"
+    alt="FinTrack UI design"
+    loading="lazy"
+    />
+    <div class="portfolio-card__placeholder" aria-hidden="true">
+        <i class="fa-regular fa-chart-line"></i>
+    </div>
+    <div class="portfolio-card__overlay" aria-hidden="true"></div>
+</div>
+<div class="portfolio-card__content">
+    <span class="portfolio-card__category">Digital</span>
+    <h3 class="portfolio-card__title">FinTrack – UI Design</h3>
+    <p class="portfolio-card__description">Intuitive interface for a personal finance tracking app.</p>
+    <a href="project-detail.html?project=fintrack" class="portfolio-card__btn" aria-label="View FinTrack case study">
+        View Case Study <i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+    </a>
+</div>
+</article>
+
+<!-- Project 10: Digital (Small) -->
+<article class="portfolio-card portfolio-card--small reveal reveal--delay-5"
+data-categories="digital" data-title="Bloom – Social Campaign" data-search="bloom social media campaign digital">
+<div class="portfolio-card__image-wrapper">
+    <img
+    class="portfolio-card__image"
+    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%2315151C'/%3E%3Ctext x='200' y='200' font-family='Space Grotesk' font-weight='700' font-size='18' fill='%2300E5FF' text-anchor='middle' dominant-baseline='central'%3EBloom%3C/text%3E%3C/svg%3E"
+    data-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%230B0B0F'/%3E%3Ctext x='200' y='200' font-family='Space Grotesk' font-weight='700' font-size='18' fill='%2300E5FF' text-anchor='middle' dominant-baseline='central'%3EBloom%3C/text%3E%3C/svg%3E"
+    alt="Bloom social campaign"
+    loading="lazy"
+    />
+    <div class="portfolio-card__placeholder" aria-hidden="true">
+        <i class="fa-regular fa-flower"></i>
+    </div>
+    <div class="portfolio-card__overlay" aria-hidden="true"></div>
+</div>
+<div class="portfolio-card__content">
+    <span class="portfolio-card__category">Digital</span>
+    <h3 class="portfolio-card__title">Bloom – Social Campaign</h3>
+    <p class="portfolio-card__description">High-engagement social media campaign for a lifestyle brand.</p>
+    <a href="project-detail.html?project=bloom" class="portfolio-card__btn" aria-label="View Bloom case study">
+        View Case Study <i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+    </a>
+</div>
+</article>
+
+<!-- Project 11: Packaging (Small) -->
+<article class="portfolio-card portfolio-card--small reveal reveal--delay-5"
+data-categories="packaging" data-title="Olio – Premium Packaging" data-search="olio packaging olive oil premium">
+<div class="portfolio-card__image-wrapper">
+    <img
+    class="portfolio-card__image"
+    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%2315151C'/%3E%3Ctext x='200' y='200' font-family='Space Grotesk' font-weight='700' font-size='20' fill='%2300E5FF' text-anchor='middle' dominant-baseline='central'%3EOlio%3C/text%3E%3C/svg%3E"
+    data-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%230B0B0F'/%3E%3Ctext x='200' y='200' font-family='Space Grotesk' font-weight='700' font-size='20' fill='%2300E5FF' text-anchor='middle' dominant-baseline='central'%3EOlio%3C/text%3E%3C/svg%3E"
+    alt="Olio premium packaging design"
+    loading="lazy"
+    />
+    <div class="portfolio-card__placeholder" aria-hidden="true">
+        <i class="fa-regular fa-box"></i>
+    </div>
+    <div class="portfolio-card__overlay" aria-hidden="true"></div>
+</div>
+<div class="portfolio-card__content">
+    <span class="portfolio-card__category">Packaging</span>
+    <h3 class="portfolio-card__title">Olio – Premium Packaging</h3>
+    <p class="portfolio-card__description">Luxurious packaging for a boutique olive oil brand.</p>
+    <a href="project-detail.html?project=olio" class="portfolio-card__btn" aria-label="View Olio case study">
+        View Case Study <i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+    </a>
+</div>
+</article>
+
+<!-- Project 12: Branding (Small) -->
+<article class="portfolio-card portfolio-card--small reveal reveal--delay-5"
+data-categories="branding" data-title="Aura – Visual Identity" data-search="aura visual identity wellness">
+<div class="portfolio-card__image-wrapper">
+    <img
+    class="portfolio-card__image"
+    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%2315151C'/%3E%3Ctext x='200' y='200' font-family='Space Grotesk' font-weight='700' font-size='20' fill='%238A5CFF' text-anchor='middle' dominant-baseline='central'%3EAura%3C/text%3E%3C/svg%3E"
+    data-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%230B0B0F'/%3E%3Ctext x='200' y='200' font-family='Space Grotesk' font-weight='700' font-size='20' fill='%238A5CFF' text-anchor='middle' dominant-baseline='central'%3EAura%3C/text%3E%3C/svg%3E"
+    alt="Aura visual identity"
+    loading="lazy"
+    />
+    <div class="portfolio-card__placeholder" aria-hidden="true">
+        <i class="fa-regular fa-circle-radiation"></i>
+    </div>
+    <div class="portfolio-card__overlay" aria-hidden="true"></div>
+</div>
+<div class="portfolio-card__content">
+    <span class="portfolio-card__category">Branding</span>
+    <h3 class="portfolio-card__title">Aura – Visual Identity</h3>
+    <p class="portfolio-card__description">Complete visual identity for a wellness brand.</p>
+    <a href="project-detail.html?project=aura" class="portfolio-card__btn" aria-label="View Aura case study">
+        View Case Study <i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+    </a>
+</div>
+</article>
+
+<!-- Empty State -->
+<div class="portfolio-empty" id="portfolioEmpty" role="status" aria-live="polite">
+    <div class="portfolio-empty__icon" aria-hidden="true">
+        <i class="fa-regular fa-compass"></i>
+    </div>
+    <h3 class="portfolio-empty__title">No projects found</h3>
+    <p class="portfolio-empty__message">
+        Try adjusting your filters or search to explore more work.
+    </p>
+    <button class="portfolio-empty__reset" id="resetFilters" aria-label="Reset all filters">
+        <i class="fa-regular fa-rotate-right" aria-hidden="true"></i>
+        Reset Filters
+    </button>
+</div>
+
+</div>
+
+<!-- ============================================================
+LOAD MORE / PAGINATION
+============================================================ -->
+<div class="portfolio-load-more" id="loadMoreContainer">
+    <button class="btn btn--secondary" id="loadMoreBtn">
+        <i class="fa-regular fa-plus" aria-hidden="true"></i>
+        Load More
+    </button>
+    <span class="portfolio-load-more__info" id="loadInfo">Showing 12 of 12 projects</span>
+</div>
+
+</div>
+</section>
+
+        <!-- ============================================================
+        FOOTER
+        ============================================================ -->
+        <footer class="footer" role="contentinfo" aria-label="Site footer">
+            <div class="container">
+                <div class="footer__grid">
+                    <div class="footer__brand">
+                        <a href="index.html" class="footer__logo" aria-label="HP_ART — Homepage">
+                            <span class="footer__logo-icon" aria-hidden="true">✦</span>
+                            HP_ART
+                        </a>
+                        <p class="footer__tagline">Crafting iconic brands for the next generation. Where strategy meets visual impact.</p>
+                        <span class="footer__location">
+                            <i class="fa-regular fa-location-dot" aria-hidden="true"></i>
+                            Kosgoda, Sri Lanka
+                        </span>
+                    </div>
+
+                    <div>
+                        <h4 class="footer__heading">Quick Links</h4>
+                        <ul class="footer__links" role="list">
+                            <li role="listitem"><a href="index.html" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Home</a></li>
+                            <li role="listitem"><a href="about.html" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> About</a></li>
+                            <li role="listitem"><a href="portfolio.html" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Portfolio</a></li>
+                            <li role="listitem"><a href="services.html" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Services</a></li>
+                            <li role="listitem"><a href="contact.html" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="footer__heading">Services</h4>
+                        <ul class="footer__links" role="list">
+                            <li role="listitem"><a href="services.html#logo" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Logo Design</a></li>
+                            <li role="listitem"><a href="services.html#brand" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Brand Identity</a></li>
+                            <li role="listitem"><a href="services.html#print" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Print Design</a></li>
+                            <li role="listitem"><a href="services.html#social" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Social Media</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer__newsletter">
+                        <h4 class="footer__heading">Stay Connected</h4>
+                        <div class="footer__social" role="list" aria-label="Social media links">
+                            <a href="https://www.facebook.com/share/18TJGMPvNk/" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="Facebook">
+                                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                                <span class="tooltip">Facebook</span>
+                            </a>
+                            <a href="https://www.linkedin.com/in/hirusha-praveen-bb4028347" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="LinkedIn">
+                                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                                <span class="tooltip">LinkedIn</span>
+                            </a>
+                            <a href="https://github.com/hirushapraveen-hp" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="GitHub">
+                                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                <span class="tooltip">GitHub</span>
+                            </a>
+                            <a href="https://wa.me/94754431282" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="WhatsApp">
+                                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                                <span class="tooltip">WhatsApp</span>
+                            </a>
+                            <a href="https://dribbble.com/" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="Dribbble">
+                                <i class="fa-brands fa-dribbble" aria-hidden="true"></i>
+                                <span class="tooltip">Dribbble</span>
+                            </a>
+                            <a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="Behance">
+                                <i class="fa-brands fa-behance" aria-hidden="true"></i>
+                                <span class="tooltip">Behance</span>
+                            </a>
+                        </div>
+                        <p>Subscribe for design insights &amp; updates.</p>
+                        <form class="footer__newsletter-form" id="newsletterForm" novalidate>
+                            <input type="email" class="footer__newsletter-input" id="newsletterInput" placeholder="Enter your email" aria-label="Email address for newsletter" required />
+                            <button type="submit" class="footer__newsletter-btn" id="newsletterBtn">
+                                <i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Subscribe
+                            </button>
+                        </form>
+                        <div class="footer__newsletter-message" id="newsletterMessage" role="status" aria-live="polite"></div>
+                    </div>
+                </div>
+
+                <div class="footer__bottom">
+                    <p class="footer__copyright">
+                        &copy; 2026 HP_ART — Crafted with <span class="heart" aria-hidden="true">❤️</span> in Sri Lanka
+                    </p>
+                    <div class="footer__legal">
+                        <a href="#" class="footer__legal-link">Privacy Policy</a>
+                        <a href="#" class="footer__legal-link">Terms of Service</a>
+                        <a href="/sitemap.xml" class="footer__legal-link">Sitemap</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div><!-- /main-content -->
+
+    <!-- ============================================================
+    BACK TO TOP BUTTON
+    ============================================================ -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top of page">
+        <svg class="back-to-top__svg" viewBox="0 0 56 56" aria-hidden="true">
+            <defs>
+                <linearGradient id="backToTopGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#00E5FF" />
+                    <stop offset="50%" stop-color="#4F8CFF" />
+                    <stop offset="100%" stop-color="#8A5CFF" />
+                </linearGradient>
+            </defs>
+            <circle class="back-to-top__svg-background" cx="28" cy="28" r="24" />
+            <circle class="back-to-top__svg-progress" id="progressRing" cx="28" cy="28" r="24" stroke-dasharray="150.8" stroke-dashoffset="150.8" />
+        </svg>
+        <span class="back-to-top__inner">
+            <span class="back-to-top__icon">
+                <i class="fa-regular fa-arrow-up" aria-hidden="true"></i>
+            </span>
+        </span>
+        <span class="back-to-top__tooltip" aria-hidden="true">Back to Top</span>
+    </button>
+
+    <!-- ============================================================
+    JAVASCRIPT
+    ============================================================ -->
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/loader.js"></script>
+    <script src="assets/js/main.js"></script>
+    
+</body>
+</html>

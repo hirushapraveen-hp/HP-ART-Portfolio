@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HP_ART — Graphic Designer Sri Lanka | Premium Futuristic Portfolio</title>
+    <meta name="description" content="Hirusha Praveen is a Sri Lankan graphic designer specializing in logo design, brand identity, print design, and creative direction. View the portfolio and get in touch." />
+    <meta name="keywords" content="graphic designer Sri Lanka, brand identity designer, logo design, Sri Lankan designer, creative portfolio, startup branding, HP_ART, Hirusha Praveen" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hp-art.com/" />
+    <meta property="og:title" content="HP_ART — Graphic Designer Sri Lanka | Premium Futuristic Portfolio" />
+    <meta property="og:description" content="Hirusha Praveen is a Sri Lankan graphic designer specializing in logo design, brand identity, print design, and creative direction." />
+    <meta property="og:image" content="https://hp-art.com/assets/images/og-images/og-home.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="HP_ART" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@hp_art" />
+    <meta name="twitter:creator" content="@hp_art" />
+    <meta name="twitter:title" content="HP_ART — Graphic Designer Sri Lanka | Premium Futuristic Portfolio" />
+    <meta name="twitter:description" content="Hirusha Praveen is a Sri Lankan graphic designer specializing in logo design, brand identity, print design, and creative direction." />
+    <meta name="twitter:image" content="https://hp-art.com/assets/images/og-images/og-home.jpg" />
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://hp-art.com/" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="assets/images/favicon/site.webmanifest" />
+
+    <!-- Google Fonts Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- ============================================================
+    CRITICAL CSS — Inline for performance (minimal)
+    ============================================================ -->
+    <style>
+        /* Critical: Prevent flash of unstyled content, ensure loading screen shows */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0B0B0F;
+            color: #FFFFFF;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Loading screen critical styles */
+        .loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0B0B0F;
+            transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                visibility 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: opacity, visibility;
+        }
+
+        .loader--hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loader__content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            padding: 48px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .loader__logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 2.8rem;
+            color: #FFFFFF;
+            letter-spacing: -0.02em;
+            animation: logoPulse 2.4s ease-in-out infinite;
+        }
+
+        .loader__logo-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #8A5CFF, #4F8CFF);
+            color: #FFFFFF;
+            font-size: 1.5rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .loader__logo-sub {
+            font-weight: 400;
+            color: #B8BCCB;
+            font-size: 0.9rem;
+        }
+
+        .loader__progress {
+            width: 100%;
+            max-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .loader__progress-bar {
+            width: 100%;
+            height: 3px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            overflow: hidden;
+        }
+
+        .loader__progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #00E5FF, #4F8CFF, #8A5CFF);
+            background-size: 300% 100%;
+            animation: progressGradient 2s ease-in-out infinite;
+            transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        @keyframes progressGradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            100% {
+                background-position: 100% 50%;
+            }
+        }
+
+        @keyframes logoPulse {
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.85;
+                transform: scale(0.98);
+            }
+        }
+
+        .loader__progress-text {
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 0.8rem;
+            color: #6A6A8A;
+            letter-spacing: 0.06em;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .loader__progress-text .percentage {
+            color: #00E5FF;
+            font-weight: 600;
+        }
+
+        .loader__status {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            color: #6A6A8A;
+            min-height: 24px;
+        }
+
+        .loader__status .highlight {
+            color: #00E5FF;
+            font-weight: 500;
+        }
+
+        /* Reduced motion: skip loader animation */
+        @media (prefers-reduced-motion: reduce) {
+            .loader__logo,
+            .loader__progress-fill {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+            .loader__progress-fill {
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Skip link: hidden until focused */
+        .skip-link {
+            position: absolute;
+            top: -100%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 24px;
+            background: #00E5FF;
+            color: #0B0B0F;
+            border-radius: 0 0 8px 8px;
+            z-index: 10000;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            text-decoration: none;
+            transition: top 0.2s;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+    </style>
+
+    <!-- Non-critical CSS (async load) -->
+    <link rel="preload" as="style" href="assets/css/style.css" onload="this.rel='stylesheet'" />
+    <noscript>
+        <link rel="stylesheet" href="assets/css/style.css" />
+    </noscript>
+
+</head>
+
+<body>
+
+    <!-- ============================================================
+    SKIP LINK — Accessibility
+    ============================================================ -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- ============================================================
+    LOADING SCREEN
+    ============================================================ -->
+    <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Page loading">
+        <div class="loader__content">
+            <div class="loader__logo" aria-hidden="true">
+                <div class="loader__logo">
+
+                    <img
+
+                    src="assets/images/logo.png"
+
+                    class="loader__logo-image"
+
+                    alt="HP ART">
+
+                </div>
+                H P A R T
+               
+            </div>
+            <div class="loader__progress">
+                <div class="loader__progress-bar">
+                    <div class="loader__progress-fill" id="progressFill"></div>
+                </div>
+                <div class="loader__progress-text">
+                    Loading <span class="percentage" id="progressText">0%</span>
+                </div>
+            </div>
+            <div class="loader__status" id="statusMessage">
+                <span class="highlight">✦</span> Preparing the experience...
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    PAGE CONTENT
+    ============================================================ -->
+    <div id="main-content">
+
+        <!-- ============================================================
+        NAVBAR
+        ============================================================ -->
+        <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+            <div class="container navbar__inner">
+                <a href="index.html" class="navbar__logo" aria-label="HP_ART — Homepage">
+                    <img 
+                        src="assets/images/logo.png" 
+                        alt="HP ART Logo" 
+                        class="navbar__logo-image" 
+                        width="40" 
+                        height="40"
+                        aria-hidden="true">
+                    HP ART
+                    <span class="navbar__logo-sub">| Creative Graphic Designer</span>
+                </a>
+
+                <button class="navbar__toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </button>
+
+                <ul class="navbar__links" id="navLinks" role="menubar">
+                    <li role="none"><a href="index.html" class="navbar__link navbar__link--active" role="menuitem" aria-current="page">Home</a></li>
+                    <li role="none"><a href="about.html" class="navbar__link" role="menuitem">About</a></li>
+                    <li role="none"><a href="portfolio.html" class="navbar__link" role="menuitem">Portfolio</a></li>
+                    <li role="none"><a href="services.html" class="navbar__link" role="menuitem">Services</a></li>
+                    <li role="none"><a href="contact.html" class="navbar__link navbar__link--cta" role="menuitem">
+                            <i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Let's Talk
+                        </a></li>
+                </ul>
+            </div>
+
+            <!-- Mobile Menu Overlay -->
+            <div class="navbar__mobile-overlay" id="mobileOverlay" aria-hidden="true"></div>
+
+            <!-- Mobile Menu Panel -->
+            <div class="navbar__mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-labelledby="mobileMenuHeading">
+                <h2 id="mobileMenuHeading" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0;">
+                    Mobile Navigation Menu
+                </h2>
+                <a href="index.html" class="navbar__mobile-link navbar__mobile-link--active" aria-current="page">
+                    <i class="fa-regular fa-house" aria-hidden="true"></i> Home
+                </a>
+                <a href="about.html" class="navbar__mobile-link">
+                    <i class="fa-regular fa-user" aria-hidden="true"></i> About
+                </a>
+                <a href="portfolio.html" class="navbar__mobile-link">
+                    <i class="fa-regular fa-grid-2" aria-hidden="true"></i> Portfolio
+                </a>
+                <a href="services.html" class="navbar__mobile-link">
+                    <i class="fa-regular fa-list" aria-hidden="true"></i> Services
+                </a>
+                <a href="contact.html" class="navbar__mobile-link navbar__mobile-link--cta">
+                    <i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Let's Talk
+                </a>
+                <p class="navbar__mobile-close-hint">
+                    <i class="fa-regular fa-keyboard" aria-hidden="true"></i>
+                    Press <kbd>Esc</kbd> to close
+                </p>
+            </div>
+        </nav>
+
+        <!-- ============================================================
+        HERO SECTION
+        ============================================================ -->
+        <section class="hero" id="hero" aria-label="Hero introduction" role="banner">
+
+            <!-- Aurora Background -->
+            <div class="hero__aurora" aria-hidden="true">
+                <div class="hero__aurora-layer hero__aurora-layer--1"></div>
+                <div class="hero__aurora-layer hero__aurora-layer--2"></div>
+                <div class="hero__aurora-layer hero__aurora-layer--3"></div>
+                <div class="hero__aurora-layer hero__aurora-layer--4"></div>
+                <div class="hero__aurora-layer hero__aurora-layer--5"></div>
+            </div>
+
+            <!-- Grain texture -->
+            <div class="hero__grain" aria-hidden="true"></div>
+
+            <!-- Mouse Glow -->
+            <div class="hero__mouse-glow" id="mouseGlow" aria-hidden="true"></div>
+
+            <div class="container hero__content">
+                <!-- Left Column: Text -->
+                <div class="hero__text">
+                    <div class="hero__badge">
+                        <span class="hero__badge-dot" aria-hidden="true"></span>
+                        Available for freelance projects
+                    </div>
+
+                    <h1 class="hero__title">
+                        Hi, I'm Hirusha.
+                        <br />
+                        <span class="gradient-text">I turn ambitious ideas into iconic brands.</span>
+                    </h1>
+
+                    <p class="hero__subtitle">
+                        Graphic designer with <strong>3+ years</strong> of experience crafting identities that resonate, convert, and endure.
+                    </p>
+
+                    <div class="hero__actions">
+                        <a href="portfolio.html" class="btn btn--primary">
+                            <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                            <span>View My Work</span>
+                        </a>
+                        <a href="contact.html" class="btn btn--secondary">
+                            <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+                            Let's Talk
+                        </a>
+                    </div>
+
+                    <div class="hero__social" role="list" aria-label="Social media links">
+                        <a href="https://www.facebook.com/share/18TJGMPvNk/" target="_blank" rel="noopener noreferrer" class="hero__social-link" role="listitem" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                            <span class="tooltip">Facebook</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/hirusha-praveen-bb4028347" target="_blank" rel="noopener noreferrer" class="hero__social-link" role="listitem" aria-label="LinkedIn">
+                            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                            <span class="tooltip">LinkedIn</span>
+                        </a>
+                        <a href="https://github.com/hirushapraveen-hp" target="_blank" rel="noopener noreferrer" class="hero__social-link" role="listitem" aria-label="GitHub">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                            <span class="tooltip">GitHub</span>
+                        </a>
+                        <a href="https://wa.me/94754431282" target="_blank" rel="noopener noreferrer" class="hero__social-link" role="listitem" aria-label="WhatsApp">
+                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                            <span class="tooltip">WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Visual -->
+                <div class="hero__visual">
+                    <div class="hero__avatar" aria-hidden="true">
+                        <div class="story-avatar">
+                <div class="story-avatar__inner">
+                     <img
+                    src="assets/images/profile.png"
+                    alt="Hirusha Praveen"
+                    class="story-avatar__image">
+                </div>
+                        <div class="hero__avatar-ring"></div>
+                        <div class="hero__avatar-ring hero__avatar-ring--reverse"></div>
+                        <div class="hero__avatar-ring hero__avatar-ring--second"></div>
+                    </div>
+
+                    <div class="hero__float hero__float--1" aria-hidden="true">
+                        <i class="fa-regular fa-star"></i> Brand Identity
+                    </div>
+                    <div class="hero__float hero__float--2" aria-hidden="true">
+                        <i class="fa-regular fa-pen-to-square"></i> Logo Design
+                    </div>
+                    <div class="hero__float hero__float--3" aria-hidden="true">
+                        <i class="fa-regular fa-image"></i> Print Design
+                    </div>
+                    <div class="hero__float hero__float--4" aria-hidden="true">
+                        <i class="fa-regular fa-hashtag"></i> Social Media
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <a href="#featured-work" class="hero__scroll" aria-label="Scroll down to see featured work">
+                <span>Scroll</span>
+                <i class="fa-regular fa-chevron-down" aria-hidden="true"></i>
+            </a>
+
+        </section>
+
+        <!-- ============================================================
+        FEATURED WORK SECTION
+        ============================================================ -->
+        <section class="section featured-work" id="featured-work" aria-label="Featured portfolio work">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-header__label">✦ Featured Work</span>
+                    <h2 class="section-header__title">Selected <span class="gradient-text">Projects</span></h2>
+                    <p class="section-header__subtitle">A glimpse into my creative world.</p>
+                </div>
+
+                <div class="featured-work__grid bento-grid">
+
+                    <!-- Card 1: Large (6 cols) -->
+                    <article class="featured-work__card featured-work__card--large glass-card" data-category="branding">
+                        <div class="featured-work__card-image">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'%3E%3Crect width='800' height='500' fill='%2315151C'/%3E%3Ctext x='400' y='250' font-family='Inter' font-size='28' fill='%236A6A8A' text-anchor='middle' dominant-baseline='central'%3ENovaTech%3C/text%3E%3C/svg%3E" data-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'%3E%3Crect width='800' height='500' fill='%230B0B0F'/%3E%3Ctext x='400' y='250' font-family='Space Grotesk' font-weight='700' font-size='32' fill='%234F8CFF' text-anchor='middle' dominant-baseline='central'%3ENovaTech%3C/text%3E%3C/svg%3E" alt="NovaTech brand identity project — fintech branding" loading="lazy" />
+                            <div class="featured-work__card-overlay">
+                                <div class="featured-work__card-content">
+                                    <span class="featured-work__card-category">Branding</span>
+                                    <h3 class="featured-work__card-title">NovaTech – Brand Identity</h3>
+                                    <a href="project-detail.html" class="btn btn--ghost featured-work__card-cta">
+                                        View Case Study <i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 2: Small (3 cols) -->
+                    <article class="featured-work__card featured-work__card--small glass-card" data-category="logo">
+                        <div class="featured-work__card-image">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%2315151C'/%3E%3Ctext x='200' y='200' font-family='Inter' font-size='20' fill='%236A6A8A' text-anchor='middle' dominant-baseline='central'%3EVerdant%3C/text%3E%3C/svg%3E" data-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%230B0B0F'/%3E%3Ctext x='200' y='200' font-family='Space Grotesk' font-weight='700' font-size='24' fill='%2300E5FF' text-anchor='middle' dominant-baseline='central'%3EVerdant%3C/text%3E%3C/svg%3E" alt="Verdant organic skincare logo" loading="lazy" />
+                            <div class="featured-work__card-overlay">
+                                <div class="featured-work__card-content">
+                                    <span class="featured-work__card-category">Logo</span>
+                                    <h3 class="featured-work__card-title">Verdant – Organic Skincare</h3>
+                                    <a href="project-detail.html" class="btn btn--ghost featured-work__card-cta">
+                                        View Case Study <i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 3: Small (3 cols) -->
+                    <article class="featured-work__card featured-work__card--small glass-card" data-category="branding">
+                        <div class="featured-work__card-image">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%2315151C'/%3E%3Ctext x='200' y='200' font-family='Inter' font-size='20' fill='%236A6A8A' text-anchor='middle' dominant-baseline='central'%3EAstraZen%3C/text%3E%3C/svg%3E" data-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%230B0B0F'/%3E%3Ctext x='200' y='200' font-family='Space Grotesk' font-weight='700' font-size='24' fill='%238A5CFF' text-anchor='middle' dominant-baseline='central'%3EAstraZen%3C/text%3E%3C/svg%3E" alt="AstraZen rebranding project" loading="lazy" />
+                            <div class="featured-work__card-overlay">
+                                <div class="featured-work__card-content">
+                                    <span class="featured-work__card-category">Branding</span>
+                                    <h3 class="featured-work__card-title">AstraZen – Rebrand</h3>
+                                    <a href="project-detail.html" class="btn btn--ghost featured-work__card-cta">
+                                        View Case Study <i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 4: Small (4 cols) -->
+                    <article class="featured-work__card featured-work__card--small glass-card" data-category="print">
+                        <div class="featured-work__card-image">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%2315151C'/%3E%3Ctext x='200' y='200' font-family='Inter' font-size='20' fill='%236A6A8A' text-anchor='middle' dominant-baseline='central'%3ECityMag%3C/text%3E%3C/svg%3E" data-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%230B0B0F'/%3E%3Ctext x='200' y='200' font-family='Space Grotesk' font-weight='700' font-size='24' fill='%23B8BCCB' text-anchor='middle' dominant-baseline='central'%3ECityMag%3C/text%3E%3C/svg%3E" alt="CityMag editorial design" loading="lazy" />
+                            <div class="featured-work__card-overlay">
+                                <div class="featured-work__card-content">
+                                    <span class="featured-work__card-category">Print</span>
+                                    <h3 class="featured-work__card-title">CityMag – Editorial</h3>
+                                    <a href="project-detail.html" class="btn btn--ghost featured-work__card-cta">
+                                        View Case Study <i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 5: Small (4 cols) -->
+                    <article class="featured-work__card featured-work__card--small glass-card" data-category="digital">
+                        <div class="featured-work__card-image">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%2315151C'/%3E%3Ctext x='200' y='200' font-family='Inter' font-size='20' fill='%236A6A8A' text-anchor='middle' dominant-baseline='central'%3EFinTrack%3C/text%3E%3C/svg%3E" data-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%230B0B0F'/%3E%3Ctext x='200' y='200' font-family='Space Grotesk' font-weight='700' font-size='24' fill='%234F8CFF' text-anchor='middle' dominant-baseline='central'%3EFinTrack%3C/text%3E%3C/svg%3E" alt="FinTrack UI design" loading="lazy" />
+                            <div class="featured-work__card-overlay">
+                                <div class="featured-work__card-content">
+                                    <span class="featured-work__card-category">Digital</span>
+                                    <h3 class="featured-work__card-title">FinTrack – UI Design</h3>
+                                    <a href="project-detail.html" class="btn btn--ghost featured-work__card-cta">
+                                        View Case Study <i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 6: Small (4 cols) -->
+                    <article class="featured-work__card featured-work__card--small glass-card" data-category="packaging">
+                        <div class="featured-work__card-image">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%2315151C'/%3E%3Ctext x='200' y='200' font-family='Inter' font-size='20' fill='%236A6A8A' text-anchor='middle' dominant-baseline='central'%3EOlio%3C/text%3E%3C/svg%3E" data-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%230B0B0F'/%3E%3Ctext x='200' y='200' font-family='Space Grotesk' font-weight='700' font-size='24' fill='%2300E5FF' text-anchor='middle' dominant-baseline='central'%3EOlio%3C/text%3E%3C/svg%3E" alt="Olio premium packaging design" loading="lazy" />
+                            <div class="featured-work__card-overlay">
+                                <div class="featured-work__card-content">
+                                    <span class="featured-work__card-category">Packaging</span>
+                                    <h3 class="featured-work__card-title">Olio – Premium Packaging</h3>
+                                    <a href="project-detail.html" class="btn btn--ghost featured-work__card-cta">
+                                        View Case Study <i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="featured-work__footer">
+                    <a href="portfolio.html" class="btn btn--secondary">
+                        <i class="fa-regular fa-grid-2" aria-hidden="true"></i> View All Work
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        ABOUT PREVIEW SECTION
+        ============================================================ -->
+        <section class="section about-preview" id="about-preview" aria-label="About preview">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-header__label">✦ About Me</span>
+                    <h2 class="section-header__title">My <span class="gradient-text">Story</span></h2>
+                    <p class="section-header__subtitle">Who I am and what drives my design.</p>
+                </div>
+
+                <div class="about-preview__inner">
+                    <div class="about-preview__content reveal">
+                        <h3 class="about-preview__heading">Designing brands for the next era.</h3>
+                        <p class="about-preview__text">
+                            I believe design is more than aesthetics—it's a strategic tool that shapes perception,
+                            builds trust, and drives growth. With over three years of experience in branding, print,
+                            and digital media, I partner with visionaries to create visual stories that stand out in a noisy world.
+                        </p>
+                        <p class="about-preview__text">
+                            From Kosgoda, Sri Lanka, to clients around the globe, my work bridges local warmth with
+                            global standards—a studio where ambition meets artistry.
+                        </p>
+                        <a href="about.html" class="btn btn--ghost about-preview__cta">
+                            Learn More About Me <i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+
+                    <div class="about-preview__visual reveal">
+                        <div class="about-preview__avatar">
+                            <div class="about-preview__avatar-inner">
+                                <span class="about-preview__avatar-text">HP</span>
+                            </div>
+                        </div>
+                        <div class="about-preview__stats">
+                            <div class="about-preview__stat">
+                                <span class="about-preview__stat-number">3+</span>
+                                <span class="about-preview__stat-label">Years</span>
+                            </div>
+                            <div class="about-preview__stat">
+                                <span class="about-preview__stat-number">100+</span>
+                                <span class="about-preview__stat-label">Projects</span>
+                            </div>
+                            <div class="about-preview__stat">
+                                <span class="about-preview__stat-number">50+</span>
+                                <span class="about-preview__stat-label">Clients</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        SERVICES PREVIEW SECTION
+        ============================================================ -->
+        <section class="section services-preview" id="services-preview" aria-label="Services preview">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-header__label">✦ What I Do</span>
+                    <h2 class="section-header__title">Design <span class="gradient-text">Specializations</span></h2>
+                    <p class="section-header__subtitle">Every pixel tells a story — here's what I bring to the table.</p>
+                </div>
+
+                <div class="services-preview__grid">
+                    <article class="service-card glass-card reveal" data-service="logo">
+                        <span class="service-card__icon"><i class="fa-regular fa-compass"></i></span>
+                        <h4 class="service-card__title">Logo Design</h4>
+                        <p class="service-card__description">Memorable marks that define brands</p>
+                        <a href="services.html#logo" class="service-card__cta">Inquire <i class="fa-regular fa-arrow-right" aria-hidden="true"></i></a>
+                    </article>
+
+                    <article class="service-card glass-card reveal" data-service="brand">
+                        <span class="service-card__icon"><i class="fa-regular fa-building"></i></span>
+                        <h4 class="service-card__title">Brand Identity</h4>
+                        <p class="service-card__description">Complete visual systems &amp; guidelines</p>
+                        <a href="services.html#brand" class="service-card__cta">Inquire <i class="fa-regular fa-arrow-right" aria-hidden="true"></i></a>
+                    </article>
+
+                    <article class="service-card glass-card reveal" data-service="print">
+                        <span class="service-card__icon"><i class="fa-regular fa-print"></i></span>
+                        <h4 class="service-card__title">Print Design</h4>
+                        <p class="service-card__description">Magazines, brochures, catalogs</p>
+                        <a href="services.html#print" class="service-card__cta">Inquire <i class="fa-regular fa-arrow-right" aria-hidden="true"></i></a>
+                    </article>
+
+                    <article class="service-card glass-card reveal" data-service="social">
+                        <span class="service-card__icon"><i class="fa-regular fa-hashtag"></i></span>
+                        <h4 class="service-card__title">Social Media Design</h4>
+                        <p class="service-card__description">Scroll-stopping posts &amp; stories</p>
+                        <a href="services.html#social" class="service-card__cta">Inquire <i class="fa-regular fa-arrow-right" aria-hidden="true"></i></a>
+                    </article>
+                </div>
+
+                <div class="services-preview__footer">
+                    <a href="services.html" class="btn btn--secondary">
+                        <i class="fa-regular fa-list" aria-hidden="true"></i> View All 12 Services
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        STATISTICS SECTION
+        ============================================================ -->
+        <section class="section statistics" id="statistics" aria-label="Statistics">
+            <div class="container">
+                <div class="statistics__grid">
+                    <div class="statistics__item reveal">
+                        <span class="statistics__number" data-count="3">0</span>
+                        <span class="statistics__label">Years Experience</span>
+                    </div>
+                    <div class="statistics__item reveal">
+                        <span class="statistics__number" data-count="100">0</span>
+                        <span class="statistics__label">Projects Completed</span>
+                    </div>
+                    <div class="statistics__item reveal">
+                        <span class="statistics__number" data-count="50">0</span>
+                        <span class="statistics__label">Happy Clients</span>
+                    </div>
+                    <div class="statistics__item reveal">
+                        <span class="statistics__number" data-count="15">0</span>
+                        <span class="statistics__label">Brand Identities</span>
+                    </div>
+                    <div class="statistics__item reveal">
+                        <span class="statistics__number" data-count="100">0</span>
+                        <span class="statistics__label">5-Star Ratings</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        TESTIMONIALS SECTION
+        ============================================================ -->
+        <section class="section testimonials" id="testimonials" aria-label="Client testimonials">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-header__label">✦ Testimonials</span>
+                    <h2 class="section-header__title">What My <span class="gradient-text">Clients Say</span></h2>
+                    <p class="section-header__subtitle">Real feedback from real projects.</p>
+                </div>
+
+                <div class="testimonials__slider" role="region" aria-label="Testimonials slider">
+                    <div class="testimonials__track" id="testimonialTrack">
+                        <!-- Testimonial 1 -->
+                        <article class="testimonial-card glass-card">
+                            <div class="testimonial-card__header">
+                                <div class="testimonial-card__avatar" aria-hidden="true">SL</div>
+                                <div class="testimonial-card__meta">
+                                    <h4 class="testimonial-card__name">Sarah Li</h4>
+                                    <p class="testimonial-card__role">CMO, NovaTech</p>
+                                </div>
+                            </div>
+                            <blockquote class="testimonial-card__quote">
+                                "Hirusha didn't just design a logo—he built a visual language that helped us secure our Series A. His attention to detail and strategic thinking are unmatched."
+                            </blockquote>
+                            <div class="testimonial-card__rating">
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                            </div>
+                        </article>
+
+                        <!-- Testimonial 2 -->
+                        <article class="testimonial-card glass-card">
+                            <div class="testimonial-card__header">
+                                <div class="testimonial-card__avatar" aria-hidden="true">DP</div>
+                                <div class="testimonial-card__meta">
+                                    <h4 class="testimonial-card__name">David Perera</h4>
+                                    <p class="testimonial-card__role">Founder, Verdant Skincare</p>
+                                </div>
+                            </div>
+                            <blockquote class="testimonial-card__quote">
+                                "I had a vague idea and Hirusha turned it into a brand that feels premium and authentic. My sales increased simply because the packaging looked so professional."
+                            </blockquote>
+                            <div class="testimonial-card__rating">
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                            </div>
+                        </article>
+
+                        <!-- Testimonial 3 -->
+                        <article class="testimonial-card glass-card">
+                            <div class="testimonial-card__header">
+                                <div class="testimonial-card__avatar" aria-hidden="true">MG</div>
+                                <div class="testimonial-card__meta">
+                                    <h4 class="testimonial-card__name">Michelle Gomez</h4>
+                                    <p class="testimonial-card__role">Marketing Manager, FitFlow</p>
+                                </div>
+                            </div>
+                            <blockquote class="testimonial-card__quote">
+                                "The social media designs Hirusha delivered are brilliant. Our engagement skyrocketed and we've gotten so many compliments on our feed."
+                            </blockquote>
+                            <div class="testimonial-card__rating">
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="testimonials__dots" id="testimonialDots">
+                        <button class="testimonials__dot testimonials__dot--active" aria-label="Testimonial 1" aria-current="true" data-index="0"></button>
+                        <button class="testimonials__dot" aria-label="Testimonial 2" aria-current="false" data-index="1"></button>
+                        <button class="testimonials__dot" aria-label="Testimonial 3" aria-current="false" data-index="2"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        FAQ PREVIEW SECTION
+        ============================================================ -->
+        <section class="section faq-preview" id="faq-preview" aria-label="Frequently asked questions preview">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-header__label">✦ FAQ</span>
+                    <h2 class="section-header__title">Common <span class="gradient-text">Questions</span></h2>
+                    <p class="section-header__subtitle">Quick answers to the most common questions.</p>
+                </div>
+
+                <div class="faq-preview__list">
+                    <div class="faq-item glass-card reveal">
+                        <button class="faq-item__question" aria-expanded="false">
+                            <span class="faq-item__question-text">How much does a logo design cost?</span>
+                            <span class="icon" aria-hidden="true"><i class="fa-regular fa-chevron-down"></i></span>
+                        </button>
+                        <div class="faq-item__answer">
+                            <p>Logo design starts at <strong>$300</strong> for a single concept with 2 revisions. For a more comprehensive package with multiple concepts, a full brand guide, and additional assets, prices range from <strong>$500 to $1,500</strong>.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item glass-card reveal">
+                        <button class="faq-item__question" aria-expanded="false">
+                            <span class="faq-item__question-text">How long does a typical project take?</span>
+                            <span class="icon" aria-hidden="true"><i class="fa-regular fa-chevron-down"></i></span>
+                        </button>
+                        <div class="faq-item__answer">
+                            <p>A logo design usually takes <strong>7-10 business days</strong>. A full brand identity can take <strong>3-4 weeks</strong>. Timelines are discussed and agreed upon before the project starts.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item glass-card reveal">
+                        <button class="faq-item__question" aria-expanded="false">
+                            <span class="faq-item__question-text">What is your revision process?</span>
+                            <span class="icon" aria-hidden="true"><i class="fa-regular fa-chevron-down"></i></span>
+                        </button>
+                        <div class="faq-item__answer">
+                            <p>I offer <strong>up to 3 rounds of revisions</strong> in the standard package to ensure the final design perfectly aligns with your vision. Additional revisions are available on request.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-preview__footer">
+                    <a href="faq.html" class="btn btn--secondary">
+                        <i class="fa-regular fa-circle-question" aria-hidden="true"></i> View All FAQs
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        FINAL CTA SECTION
+        ============================================================ -->
+        <section class="section cta-section" id="final-cta" aria-label="Call to action">
+            <div class="container">
+                <div class="cta-section__inner reveal">
+                    <h2 class="cta-section__title">Ready to build <span class="gradient-text">something iconic</span>?</h2>
+                    <p class="cta-section__subtitle">Let's create your brand's future together. One conversation is all it takes.</p>
+                    <a href="contact.html" class="btn btn--primary btn--large cta-section__button">
+                        <i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Start Your Project
+                    </a>
+                    <p class="cta-section__note">
+                        <i class="fa-regular fa-clock" aria-hidden="true"></i> I usually respond within 6 hours
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        FOOTER
+        ============================================================ -->
+        <footer class="footer" role="contentinfo" aria-label="Site footer">
+            <div class="container">
+                <div class="footer__grid">
+                    <div class="footer__brand">
+                        <a href="index.html" class="footer__logo" aria-label="HP_ART — Homepage">
+                            <span class="footer__logo-icon" aria-hidden="true">✦</span>
+                            HP_ART
+                        </a>
+                        <p class="footer__tagline">Crafting iconic brands for the next generation. Where strategy meets visual impact.</p>
+                        <span class="footer__location">
+                            <i class="fa-regular fa-location-dot" aria-hidden="true"></i>
+                            Kosgoda, Sri Lanka
+                        </span>
+                    </div>
+
+                    <div>
+                        <h4 class="footer__heading">Quick Links</h4>
+                        <ul class="footer__links" role="list">
+                            <li role="listitem"><a href="index.html" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Home</a></li>
+                            <li role="listitem"><a href="about.html" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> About</a></li>
+                            <li role="listitem"><a href="portfolio.html" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Portfolio</a></li>
+                            <li role="listitem"><a href="services.html" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Services</a></li>
+                            <li role="listitem"><a href="contact.html" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="footer__heading">Services</h4>
+                        <ul class="footer__links" role="list">
+                            <li role="listitem"><a href="services.html#logo" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Logo Design</a></li>
+                            <li role="listitem"><a href="services.html#brand" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Brand Identity</a></li>
+                            <li role="listitem"><a href="services.html#print" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Print Design</a></li>
+                            <li role="listitem"><a href="services.html#social" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Social Media</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer__newsletter">
+                        <h4 class="footer__heading">Stay Connected</h4>
+                        <div class="footer__social" role="list" aria-label="Social media links">
+                            <a href="https://www.facebook.com/share/18TJGMPvNk/" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="Facebook">
+                                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                                <span class="tooltip">Facebook</span>
+                            </a>
+                            <a href="https://www.linkedin.com/in/hirusha-praveen-bb4028347" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="LinkedIn">
+                                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                                <span class="tooltip">LinkedIn</span>
+                            </a>
+                            <a href="https://github.com/hirushapraveen-hp" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="GitHub">
+                                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                <span class="tooltip">GitHub</span>
+                            </a>
+                            <a href="https://wa.me/94754431282" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="WhatsApp">
+                                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                                <span class="tooltip">WhatsApp</span>
+                            </a>
+                            <a href="https://dribbble.com/" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="Dribbble">
+                                <i class="fa-brands fa-dribbble" aria-hidden="true"></i>
+                                <span class="tooltip">Dribbble</span>
+                            </a>
+                            <a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="Behance">
+                                <i class="fa-brands fa-behance" aria-hidden="true"></i>
+                                <span class="tooltip">Behance</span>
+                            </a>
+                        </div>
+                        <p>Subscribe for design insights &amp; updates.</p>
+                        <form class="footer__newsletter-form" id="newsletterForm" novalidate>
+                            <input type="email" class="footer__newsletter-input" id="newsletterInput" placeholder="Enter your email" aria-label="Email address for newsletter" required />
+                            <button type="submit" class="footer__newsletter-btn" id="newsletterBtn">
+                                <i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Subscribe
+                            </button>
+                        </form>
+                        <div class="footer__newsletter-message" id="newsletterMessage" role="status" aria-live="polite"></div>
+                    </div>
+                </div>
+
+                <div class="footer__bottom">
+                    <p class="footer__copyright">
+                        &copy; 2026 HP_ART — Crafted with <span class="heart" aria-hidden="true">❤️</span> in Sri Lanka
+                    </p>
+                    <div class="footer__legal">
+                        <a href="#" class="footer__legal-link">Privacy Policy</a>
+                        <a href="#" class="footer__legal-link">Terms of Service</a>
+                        <a href="/sitemap.xml" class="footer__legal-link">Sitemap</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div><!-- /main-content -->
+
+    <!-- ============================================================
+    BACK TO TOP BUTTON
+    ============================================================ -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top of page">
+        <svg class="back-to-top__svg" viewBox="0 0 56 56" aria-hidden="true">
+            <defs>
+                <linearGradient id="backToTopGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#00E5FF" />
+                    <stop offset="50%" stop-color="#4F8CFF" />
+                    <stop offset="100%" stop-color="#8A5CFF" />
+                </linearGradient>
+            </defs>
+            <circle class="back-to-top__svg-background" cx="28" cy="28" r="24" />
+            <circle class="back-to-top__svg-progress" id="progressRing" cx="28" cy="28" r="24" stroke-dasharray="150.8" stroke-dashoffset="150.8" />
+        </svg>
+        <span class="back-to-top__inner">
+            <span class="back-to-top__icon">
+                <i class="fa-regular fa-arrow-up" aria-hidden="true"></i>
+            </span>
+        </span>
+        <span class="back-to-top__tooltip" aria-hidden="true">Back to Top</span>
+    </button>
+
+    <!-- ============================================================
+    JAVASCRIPT — Main entry point (loads all modules)
+    ============================================================ -->
+    
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/loader.js"></script>
+    <script src="assets/js/navigation.js"></script>
+    <script src="assets/js/scroll.js"></script>
+    <script src="assets/js/cursor.js"></script>
+    <script src="assets/js/animations.js"></script>
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/hero.js"></script>
+    <script src="assets/js/carousel.js"></script>
+    <script src="assets/js/lightbox.js"></script>
+    <script src="assets/js/portfolio.js"></script>
+    <script src="assets/js/accordion.js"></script>
+    <script src="assets/js/form.js"></script>
+    <script src="assets/js/main.js"></script>
+    
+
+</body>
+</html>

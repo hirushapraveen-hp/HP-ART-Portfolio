@@ -1,0 +1,412 @@
+/* ============================================================
+   HP_ART — Themes (Dark / Light Mode)
+   Author: Hirusha Praveen
+   Description: Light mode overrides for CSS variables.
+   Dark mode is the default (set in variables.css).
+   Toggle via data-theme attribute on <html>.
+   ============================================================ */
+
+/* ============================================================
+   LIGHT MODE — Applied via [data-theme="light"]
+   ============================================================ */
+
+[data-theme="light"] {
+    /* ----- Background Colors ----- */
+    --color-black: #F8F9FA;
+    --color-surface: #FFFFFF;
+    --color-white: #0B0B0F;
+    --color-gray: #5A5E6B;
+    --color-gray-muted: #8A8F9E;
+
+    /* ----- Glassmorphism (light mode) ----- */
+    --glass-bg: rgba(255, 255, 255, 0.60);
+    --glass-bg-hover: rgba(255, 255, 255, 0.80);
+    --glass-border: rgba(0, 0, 0, 0.06);
+    --glass-border-hover: rgba(0, 0, 0, 0.12);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+
+    /* ----- Shadows (light mode) ----- */
+    --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.06);
+    --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.02);
+    --shadow-card: 0 12px 48px rgba(0, 0, 0, 0.08);
+    --shadow-hero: 0 24px 80px rgba(0, 0, 0, 0.04);
+    --shadow-button: 0 4px 24px rgba(79, 140, 255, 0.20);
+    --shadow-glow: 0 0 60px rgba(0, 229, 255, 0.04);
+    --shadow-hover: 0 16px 64px rgba(79, 140, 255, 0.08);
+
+    /* ----- Section Backgrounds ----- */
+    --section-alt-bg: rgba(0, 0, 0, 0.01);
+
+    /* ----- Navbar (light mode) ----- */
+    --navbar-scrolled-bg: rgba(255, 255, 255, 0.85);
+
+    /* ----- Scrollbar (light mode) ----- */
+    /* Note: scrollbar colors are set in reset.css, override if needed */
+
+    /* ----- Gradient text (light mode) remains the same ----- */
+    /* Keep the same gradient colors for brand consistency */
+}
+
+/* ============================================================
+   LIGHT MODE: Component-specific overrides
+   ============================================================ */
+
+[data-theme="light"] .hero__badge {
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+}
+
+[data-theme="light"] .hero__social-link {
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+}
+
+[data-theme="light"] .hero__social-link:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--color-cyan);
+}
+
+[data-theme="light"] .service-card {
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+}
+
+[data-theme="light"] .service-card:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-hover);
+}
+
+[data-theme="light"] .testimonial-card {
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+}
+
+[data-theme="light"] .testimonial-card:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-hover);
+}
+
+[data-theme="light"] .portfolio-card {
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+}
+
+[data-theme="light"] .portfolio-card:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-hover);
+}
+
+[data-theme="light"] .portfolio-card__content {
+    background: linear-gradient(to top, rgba(255, 255, 255, 0.80), transparent);
+}
+
+[data-theme="light"] .portfolio-card:hover .portfolio-card__content {
+    background: linear-gradient(to top, rgba(255, 255, 255, 0.90), transparent);
+}
+
+[data-theme="light"] .project-hero__gradient {
+    background: linear-gradient(to top, rgba(255, 255, 255, 0.95) 0%, transparent 50%, transparent 80%);
+}
+
+[data-theme="light"] .project-hero__placeholder {
+    background: var(--color-surface);
+}
+
+[data-theme="light"] .footer {
+    background: var(--color-surface);
+    border-top-color: var(--glass-border);
+}
+
+[data-theme="light"] .footer::before {
+    opacity: 0.15;
+}
+
+[data-theme="light"] .footer__social-link {
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+}
+
+[data-theme="light"] .footer__social-link:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--color-cyan);
+}
+
+[data-theme="light"] .back-to-top__inner {
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+}
+
+[data-theme="light"] .back-to-top:hover .back-to-top__inner {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-hover);
+}
+
+[data-theme="light"] .navbar--scrolled {
+    background: var(--navbar-scrolled-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-bottom-color: var(--glass-border);
+}
+
+[data-theme="light"] .navbar__logo {
+    color: var(--color-white);
+}
+
+[data-theme="light"] .navbar__logo-sub {
+    color: var(--color-gray);
+}
+
+[data-theme="light"] .navbar__link {
+    color: var(--color-gray);
+}
+
+[data-theme="light"] .navbar__link:hover,
+[data-theme="light"] .navbar__link:focus-visible {
+    color: var(--color-white);
+    background: var(--glass-bg-hover);
+}
+
+[data-theme="light"] .navbar__link--active {
+    color: var(--color-white);
+    background: var(--glass-bg);
+}
+
+[data-theme="light"] .navbar__mobile-menu {
+    background: rgba(255, 255, 255, 0.95);
+    border-left-color: var(--glass-border);
+}
+
+[data-theme="light"] .navbar__mobile-link {
+    color: var(--color-gray);
+}
+
+[data-theme="light"] .navbar__mobile-link:hover {
+    color: var(--color-white);
+    background: var(--glass-bg-hover);
+}
+
+[data-theme="light"] .navbar__mobile-link--active {
+    color: var(--color-white);
+    background: var(--glass-bg);
+}
+
+[data-theme="light"] .navbar__mobile-overlay {
+    background: rgba(0, 0, 0, 0.20);
+}
+
+[data-theme="light"] .form-group__input,
+[data-theme="light"] .form-group__textarea,
+[data-theme="light"] .form-group__select {
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+    color: var(--color-white);
+}
+
+[data-theme="light"] .form-group__input:focus,
+[data-theme="light"] .form-group__textarea:focus,
+[data-theme="light"] .form-group__select:focus {
+    border-color: var(--color-cyan);
+    box-shadow: 0 0 0 4px rgba(0, 229, 255, 0.08);
+}
+
+[data-theme="light"] .footer__newsletter-input {
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+    color: var(--color-white);
+}
+
+[data-theme="light"] .footer__newsletter-input:focus {
+    border-color: var(--color-cyan);
+    box-shadow: 0 0 0 4px rgba(0, 229, 255, 0.08);
+}
+
+[data-theme="light"] .lightbox {
+    background: rgba(255, 255, 255, 0.92);
+}
+
+[data-theme="light"] .lightbox__close,
+[data-theme="light"] .lightbox__nav {
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+    color: var(--color-white);
+}
+
+[data-theme="light"] .lightbox__close:hover,
+[data-theme="light"] .lightbox__nav:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-hover);
+}
+
+[data-theme="light"] .process-step {
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+}
+
+[data-theme="light"] .process-step:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-hover);
+}
+
+[data-theme="light"] .result-stat {
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+}
+
+[data-theme="light"] .result-stat:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-hover);
+}
+
+[data-theme="light"] .challenge-block {
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+}
+
+[data-theme="light"] .contact-detail {
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+}
+
+[data-theme="light"] .contact-detail:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-hover);
+}
+
+[data-theme="light"] .hours-card {
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+}
+
+[data-theme="light"] .map-placeholder {
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+}
+
+[data-theme="light"] .map-placeholder:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-hover);
+}
+
+[data-theme="light"] .contact-social__link {
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+    color: var(--color-gray);
+}
+
+[data-theme="light"] .contact-social__link:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--color-cyan);
+    color: var(--color-white);
+}
+
+[data-theme="light"] .filter-btn {
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+    color: var(--color-gray);
+}
+
+[data-theme="light"] .filter-btn:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-hover);
+    color: var(--color-white);
+}
+
+[data-theme="light"] .filter-btn--active {
+    background: linear-gradient(135deg, rgba(79, 140, 255, 0.08), rgba(138, 92, 255, 0.08));
+    border-color: var(--color-blue);
+    color: var(--color-white);
+}
+
+[data-theme="light"] .portfolio-search__input {
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+    color: var(--color-white);
+}
+
+[data-theme="light"] .portfolio-search__input:focus {
+    border-color: var(--color-cyan);
+    box-shadow: 0 0 0 4px rgba(0, 229, 255, 0.08);
+}
+
+[data-theme="light"] .faq-preview__list .faq-item {
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+}
+
+[data-theme="light"] .faq-preview__list .faq-item:hover {
+    border-color: var(--glass-border-hover);
+}
+
+[data-theme="light"] .faq-preview__list .faq-item__question:hover {
+    background: var(--glass-bg-hover);
+}
+
+[data-theme="light"] .accordion-item {
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+}
+
+[data-theme="light"] .accordion-item:hover {
+    border-color: var(--glass-border-hover);
+}
+
+[data-theme="light"] .accordion-item__header:hover {
+    background: var(--glass-bg-hover);
+}
+
+/* ============================================================
+   LIGHT MODE: Scrollbar
+   ============================================================ */
+
+[data-theme="light"] ::-webkit-scrollbar-track {
+    background: var(--color-surface);
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+    background: var(--color-gray-muted);
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-gray);
+}
+
+/* ============================================================
+   THEME TRANSITION (smooth switch)
+   ============================================================ */
+
+html {
+    transition: background-color 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        color 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        border-color 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        box-shadow 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ============================================================
+   ACCESSIBILITY: Reduced motion for theme toggle
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ============================================================
+   PRINT: Light mode overrides for print
+   ============================================================ */
+
+@media print {
+    /* Use light mode for print regardless of theme */
+    html,
+    [data-theme="light"],
+    [data-theme="dark"] {
+        --color-black: #FFFFFF;
+        --color-surface: #F8F9FA;
+        --color-white: #0B0B0F;
+        --color-gray: #5A5E6B;
+        --color-gray-muted: #8A8F9E;
+        --glass-bg: rgba(255, 255, 255, 0.8);
+        --glass-border: rgba(0, 0, 0, 0.08);
+        --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+    }
+}

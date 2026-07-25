@@ -1,0 +1,314 @@
+/* ============================================================
+   HP_ART — Typography System
+   Author: Hirusha Praveen
+   Description: All text styles, font sizing, and typographic
+   utilities for consistent typography across the site.
+   ============================================================ */
+
+/* ----- Base Body Text ----- */
+body {
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-regular);
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+    color: var(--color-white);
+}
+
+/* ----- Headings (Space Grotesk) ----- */
+
+/* Heading 1 — Page titles */
+h1,
+.heading--1 {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-h1);
+    line-height: var(--line-height-heading);
+    color: var(--color-white);
+    letter-spacing: var(--letter-spacing-tight);
+    margin-bottom: var(--sp-4);
+}
+
+/* Heading 2 — Section titles */
+h2,
+.heading--2 {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-h2);
+    line-height: var(--line-height-heading);
+    color: var(--color-white);
+    letter-spacing: var(--letter-spacing-normal);
+    margin-bottom: var(--sp-3);
+}
+
+/* Heading 3 — Card titles, sub-sections */
+h3,
+.heading--3 {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-semi-bold);
+    font-size: var(--font-size-h3);
+    line-height: var(--line-height-heading);
+    color: var(--color-white);
+    margin-bottom: var(--sp-3);
+}
+
+/* Heading 4 — Minor headings, labels */
+h4,
+.heading--4 {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-semi-bold);
+    font-size: var(--font-size-h4);
+    line-height: var(--line-height-heading);
+    color: var(--color-white);
+    margin-bottom: var(--sp-2);
+}
+
+/* ----- Heading Display Sizes (Hero, Large Titles) ----- */
+
+/* Display XXL — Hero main headline */
+.heading--display-xxl {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-display-xxl);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+    color: var(--color-white);
+}
+
+/* Display XL — Large hero headlines */
+.heading--display-xl {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-display-xl);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+    color: var(--color-white);
+}
+
+/* Display Large — Section titles, portfolio headers */
+.heading--display-large {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-display-large);
+    line-height: var(--line-height-heading);
+    letter-spacing: var(--letter-spacing-tight);
+    color: var(--color-white);
+}
+
+/* ----- Body Text Variants ----- */
+
+/* Body Large — Hero subtitle, lead text */
+.text--body-large {
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-regular);
+    font-size: var(--font-size-body-large);
+    line-height: var(--line-height-body);
+    color: var(--color-gray);
+    letter-spacing: var(--letter-spacing-wide);
+}
+
+/* Body — Standard text */
+.text--body {
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-regular);
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+    color: var(--color-gray);
+}
+
+/* Small — Descriptions, metadata */
+.text--small {
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-regular);
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-body);
+    color: var(--color-gray-muted);
+}
+
+/* Caption — Labels, dates, tags */
+.text--caption {
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-regular);
+    font-size: var(--font-size-caption);
+    line-height: var(--line-height-caption);
+    color: var(--color-gray-muted);
+    letter-spacing: var(--letter-spacing-caption);
+}
+
+/* Label — Form labels, uppercase headings */
+.text--label {
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-medium);
+    font-size: var(--font-size-label);
+    line-height: var(--line-height-caption);
+    color: var(--color-gray-muted);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-label);
+}
+
+/* Button Text — CTA buttons */
+.text--button {
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-semi-bold);
+    font-size: var(--font-size-button);
+    line-height: var(--line-height-button);
+    color: var(--color-white);
+    letter-spacing: var(--letter-spacing-button);
+}
+
+/* ----- Gradient Text Utility ----- */
+.gradient-text {
+    background: linear-gradient(135deg, var(--color-cyan), var(--color-blue), var(--color-purple));
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: auroraGradient 6s ease-in-out infinite alternate;
+    text-shadow: 0 2px 30px rgba(0, 229, 255, 0.08);
+}
+
+.gradient-text--aurora {
+    background: linear-gradient(135deg, var(--color-cyan), var(--color-blue), var(--color-purple));
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: auroraGradient 6s ease-in-out infinite alternate;
+}
+
+@keyframes auroraGradient {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 100% 50%;
+    }
+}
+
+/* ----- Text Utilities ----- */
+
+/* Alignment */
+.text-left {
+    text-align: left;
+}
+.text-center {
+    text-align: center;
+}
+.text-right {
+    text-align: right;
+}
+
+/* Colors */
+.text-white {
+    color: var(--color-white);
+}
+.text-gray {
+    color: var(--color-gray);
+}
+.text-gray-muted {
+    color: var(--color-gray-muted);
+}
+.text-cyan {
+    color: var(--color-cyan);
+}
+.text-blue {
+    color: var(--color-blue);
+}
+.text-purple {
+    color: var(--color-purple);
+}
+
+/* Weights */
+.font-light {
+    font-weight: var(--font-weight-light);
+}
+.font-regular {
+    font-weight: var(--font-weight-regular);
+}
+.font-medium {
+    font-weight: var(--font-weight-medium);
+}
+.font-semi-bold {
+    font-weight: var(--font-weight-semi-bold);
+}
+.font-bold {
+    font-weight: var(--font-weight-bold);
+}
+
+/* Transform */
+.uppercase {
+    text-transform: uppercase;
+}
+.lowercase {
+    text-transform: lowercase;
+}
+.capitalize {
+    text-transform: capitalize;
+}
+
+/* ----- Responsive Typography (Clamp) ----- */
+/* Fluid sizing using clamp() for key elements */
+
+/* H1 — scales from mobile to desktop */
+h1,
+.heading--1 {
+    font-size: clamp(1.6rem, 4vw, 2.5rem);
+}
+
+/* H2 — scales from mobile to desktop */
+h2,
+.heading--2 {
+    font-size: clamp(1.4rem, 3vw, 2.0rem);
+}
+
+/* H3 — scales from mobile to desktop */
+h3,
+.heading--3 {
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+}
+
+/* Display XXL — Hero headline */
+.heading--display-xxl {
+    font-size: clamp(2.8rem, 8vw, 5.2rem);
+}
+
+/* Display XL — Large hero */
+.heading--display-xl {
+    font-size: clamp(2.4rem, 6vw, 4.0rem);
+}
+
+/* Body text */
+.text--body {
+    font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+}
+
+/* Body Large */
+.text--body-large {
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+}
+
+/* Small */
+.text--small {
+    font-size: clamp(0.85rem, 1vw, 0.95rem);
+}
+
+/* ----- Print Styles ----- */
+@media print {
+    body {
+        font-size: 12pt;
+        color: #000;
+        background: #fff;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        color: #000;
+        page-break-after: avoid;
+    }
+
+    .gradient-text,
+    .gradient-text--aurora {
+        -webkit-text-fill-color: #000 !important;
+        background: none !important;
+        animation: none !important;
+        text-shadow: none !important;
+    }
+}

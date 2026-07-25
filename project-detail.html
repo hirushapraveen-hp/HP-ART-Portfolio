@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovaTech — Brand Identity | HP_ART Case Study</title>
+    <meta name="description" content="A complete brand identity case study for NovaTech, a fintech startup. See the research, design process, moodboard, sketches, wireframes, and final results." />
+    <meta name="keywords" content="brand identity case study, fintech branding, logo design process, design research, HP_ART, Hirusha Praveen" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hp-art.com/project-detail.html" />
+    <meta property="og:title" content="NovaTech — Brand Identity | HP_ART Case Study" />
+    <meta property="og:description" content="A complete brand identity case study for NovaTech, a fintech startup. See the research, design process, and final results." />
+    <meta property="og:image" content="https://hp-art.com/assets/images/og-images/og-project.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="HP_ART" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@hp_art" />
+    <meta name="twitter:creator" content="@hp_art" />
+    <meta name="twitter:title" content="NovaTech — Brand Identity | HP_ART Case Study" />
+    <meta name="twitter:description" content="A complete brand identity case study for NovaTech, a fintech startup. See the research, design process, and final results." />
+    <meta name="twitter:image" content="https://hp-art.com/assets/images/og-images/og-project.jpg" />
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://hp-art.com/project-detail.html" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="assets/images/favicon/site.webmanifest" />
+
+    <!-- Google Fonts Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Critical CSS -->
+    <style>
+        /* Critical: Prevent flash of unstyled content, ensure loading screen shows */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0B0B0F;
+            color: #FFFFFF;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0B0B0F;
+            transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                visibility 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: opacity, visibility;
+        }
+        .loader--hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .loader__content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            padding: 48px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+        }
+        .loader__logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 2.8rem;
+            color: #FFFFFF;
+            letter-spacing: -0.02em;
+            animation: logoPulse 2.4s ease-in-out infinite;
+        }
+        .loader__logo-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #8A5CFF, #4F8CFF);
+            color: #FFFFFF;
+            font-size: 1.5rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .loader__logo-sub {
+            font-weight: 400;
+            color: #B8BCCB;
+            font-size: 0.9rem;
+        }
+        .loader__progress {
+            width: 100%;
+            max-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        .loader__progress-bar {
+            width: 100%;
+            height: 3px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            overflow: hidden;
+        }
+        .loader__progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #00E5FF, #4F8CFF, #8A5CFF);
+            background-size: 300% 100%;
+            animation: progressGradient 2s ease-in-out infinite;
+            transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        @keyframes progressGradient {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+        @keyframes logoPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.85; transform: scale(0.98); }
+        }
+        .loader__progress-text {
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 0.8rem;
+            color: #6A6A8A;
+            letter-spacing: 0.06em;
+            font-variant-numeric: tabular-nums;
+        }
+        .loader__progress-text .percentage {
+            color: #00E5FF;
+            font-weight: 600;
+        }
+        .loader__status {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            color: #6A6A8A;
+            min-height: 24px;
+        }
+        .loader__status .highlight {
+            color: #00E5FF;
+            font-weight: 500;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .loader__logo,
+            .loader__progress-fill {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+            .loader__progress-fill {
+                transition-duration: 0.01ms !important;
+            }
+        }
+        .skip-link {
+            position: absolute;
+            top: -100%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 24px;
+            background: #00E5FF;
+            color: #0B0B0F;
+            border-radius: 0 0 8px 8px;
+            z-index: 10000;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            text-decoration: none;
+            transition: top 0.2s;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+    </style>
+
+    <!-- Non-critical CSS (async load) -->
+    <link rel="preload" as="style" href="assets/css/style.css" onload="this.rel='stylesheet'" />
+    <noscript>
+        <link rel="stylesheet" href="assets/css/style.css" />
+    </noscript>
+
+</head>
+<body>
+
+    <!-- ============================================================
+    SKIP LINK
+    ============================================================ -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- ============================================================
+    LOADING SCREEN
+    ============================================================ -->
+    <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Page loading">
+        <div class="loader__content">
+            <div class="loader__logo" aria-hidden="true">
+                <span class="loader__logo-icon">✦</span>
+                HP_ART
+                <span class="loader__logo-sub">| Hirusha</span>
+            </div>
+            <div class="loader__progress">
+                <div class="loader__progress-bar">
+                    <div class="loader__progress-fill" id="progressFill"></div>
+                </div>
+                <div class="loader__progress-text">
+                    Loading <span class="percentage" id="progressText">0%</span>
+                </div>
+            </div>
+            <div class="loader__status" id="statusMessage">
+                <span class="highlight">✦</span> Preparing the experience...
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    PAGE CONTENT
+    ============================================================ -->
+    <div id="main-content">
+
+        <!-- ============================================================
+        NAVBAR
+        ============================================================ -->
+        <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+            <div class="container navbar__inner">
+                <a href="index.html" class="navbar__logo" aria-label="HP_ART — Homepage">
+                    <img 
+                    src="assets/images/logo.png" 
+                    alt="HP ART Logo" 
+                    class="navbar__logo-image" 
+                    width="40" 
+                    height="40"
+                    aria-hidden="true">
+                    HP ART
+                    <span class="navbar__logo-sub">| Creative Graphic Designer</span>
+                </a>
+
+                <button class="navbar__toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </button>
+
+                <ul class="navbar__links" id="navLinks" role="menubar">
+                    <li role="none"><a href="index.html" class="navbar__link" role="menuitem">Home</a></li>
+                    <li role="none"><a href="about.html" class="navbar__link" role="menuitem">About</a></li>
+                    <li role="none"><a href="portfolio.html" class="navbar__link" role="menuitem">Portfolio</a></li>
+                    <li role="none"><a href="services.html" class="navbar__link" role="menuitem">Services</a></li>
+                    <li role="none"><a href="contact.html" class="navbar__link navbar__link--cta" role="menuitem">
+                            <i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Let's Talk
+                        </a></li>
+                </ul>
+            </div>
+
+            <!-- Mobile Menu Overlay -->
+            <div class="navbar__mobile-overlay" id="mobileOverlay" aria-hidden="true"></div>
+
+            <!-- Mobile Menu Panel -->
+            <div class="navbar__mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-labelledby="mobileMenuHeading">
+                <h2 id="mobileMenuHeading" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0;">
+                    Mobile Navigation Menu
+                </h2>
+                <a href="index.html" class="navbar__mobile-link" aria-current="page">
+                    <i class="fa-regular fa-house" aria-hidden="true"></i> Home
+                </a>
+                <a href="about.html" class="navbar__mobile-link">
+                    <i class="fa-regular fa-user" aria-hidden="true"></i> About
+                </a>
+                <a href="portfolio.html" class="navbar__mobile-link">
+                    <i class="fa-regular fa-grid-2" aria-hidden="true"></i> Portfolio
+                </a>
+                <a href="services.html" class="navbar__mobile-link">
+                    <i class="fa-regular fa-list" aria-hidden="true"></i> Services
+                </a>
+                <a href="contact.html" class="navbar__mobile-link navbar__mobile-link--cta">
+                    <i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Let's Talk
+                </a>
+                <p class="navbar__mobile-close-hint">
+                    <i class="fa-regular fa-keyboard" aria-hidden="true"></i>
+                    Press <kbd>Esc</kbd> to close
+                </p>
+            </div>
+        </nav>
+
+        <!-- ============================================================
+        PROJECT HERO
+        ============================================================ -->
+        <section class="project-hero" id="project-hero" aria-label="Project case study hero">
+            <div class="project-hero__placeholder" aria-hidden="true">
+                <i class="fa-regular fa-image"></i>
+            </div>
+            <div class="project-hero__gradient" aria-hidden="true"></div>
+
+            <div class="container">
+                <div class="project-hero__content reveal">
+                    <span class="project-hero__category">Brand Identity</span>
+                    <h1 class="project-hero__title">
+                        NovaTech — <span class="highlight">Brand Identity</span>
+                    </h1>
+                    <p class="project-hero__subtitle">
+                        A complete visual identity system for a fintech startup
+                        entering the AI space. From research to final delivery.
+                    </p>
+
+                    <div class="project-hero__meta">
+                        <div class="project-hero__meta-item">
+                            <span class="project-hero__meta-label">Client</span>
+                            <span class="project-hero__meta-value">NovaTech</span>
+                        </div>
+                        <div class="project-hero__meta-item">
+                            <span class="project-hero__meta-label">Industry</span>
+                            <span class="project-hero__meta-value">Fintech / SaaS</span>
+                        </div>
+                        <div class="project-hero__meta-item">
+                            <span class="project-hero__meta-label">Year</span>
+                            <span class="project-hero__meta-value">2025</span>
+                        </div>
+                        <div class="project-hero__meta-item">
+                            <span class="project-hero__meta-label">Tools</span>
+                            <span class="project-hero__meta-value">
+                                <span class="tag">Illustrator</span>
+                                <span class="tag">Figma</span>
+                                <span class="tag">Photoshop</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        PROJECT OVERVIEW
+        ============================================================ -->
+        <section class="section" id="overview" aria-label="Project overview">
+            <div class="container container--narrow">
+                <div class="project-overview">
+                    <div class="project-overview__content reveal reveal--delay-1">
+                        <h2 class="project-overview__heading">Project <span style="color:var(--color-cyan);">Overview</span></h2>
+                        <p class="project-overview__text">
+                            NovaTech approached me to build a brand identity that would
+                            establish them as a trusted, innovative player in the
+                            <strong>fintech space</strong>. They needed a visual system
+                            that conveyed security and cutting-edge technology while
+                            remaining approachable to both investors and end users.
+                        </p>
+                        <p class="project-overview__text">
+                            The goal was to create a <strong>cohesive brand system</strong>
+                            that could scale across digital platforms, investor decks,
+                            and marketing collateral — all within a tight 4-week timeline.
+                        </p>
+                    </div>
+
+                    <div class="project-overview__meta reveal reveal--delay-2">
+                        <div class="project-overview__meta-item">
+                            <span class="project-overview__meta-label">Project Type</span>
+                            <span class="project-overview__meta-value">Full Brand Identity</span>
+                        </div>
+                        <div class="project-overview__meta-item">
+                            <span class="project-overview__meta-label">Duration</span>
+                            <span class="project-overview__meta-value">4 Weeks</span>
+                        </div>
+                        <div class="project-overview__meta-item">
+                            <span class="project-overview__meta-label">Deliverables</span>
+                            <span class="project-overview__meta-value">Logo, Brand Guide, UI Kit, Pitch Deck</span>
+                        </div>
+                        <div class="project-overview__meta-item">
+                            <span class="project-overview__meta-label">Budget</span>
+                            <span class="project-overview__meta-value">Premium Package</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        CHALLENGE
+        ============================================================ -->
+        <section class="section section--alt section--tight" id="challenge" aria-label="Project challenge">
+            <div class="container container--narrow">
+                <div class="challenge-block reveal">
+                    <blockquote class="challenge-block__quote">
+                        The fintech space is crowded. They needed to stand out without
+                        losing the essential 'trust' factor that investors and users
+                        demand in financial services.
+                    </blockquote>
+                    <p class="challenge-block__meta">
+                        — The core challenge we set out to solve
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        RESEARCH
+        ============================================================ -->
+        <section class="section" id="research" aria-label="Research and insights">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-header__label">✦ Research</span>
+                    <h2 class="section-header__title">Insights &amp; <span class="gradient-text">Discovery</span></h2>
+                    <p class="section-header__subtitle">Understanding the market, audience, and competitive landscape.</p>
+                </div>
+
+                <div class="insights-grid">
+                    <div class="insight-card reveal reveal--delay-1">
+                        <span class="insight-card__icon" aria-hidden="true">
+                            <i class="fa-regular fa-users"></i>
+                        </span>
+                        <h3 class="insight-card__title">Audience Research</h3>
+                        <p class="insight-card__text">
+                            Interviewed 15+ potential users and investors to understand
+                            what they value most in fintech brands.
+                        </p>
+                    </div>
+                    <div class="insight-card reveal reveal--delay-2">
+                        <span class="insight-card__icon" aria-hidden="true">
+                            <i class="fa-regular fa-chart-bar"></i>
+                        </span>
+                        <h3 class="insight-card__title">Competitive Analysis</h3>
+                        <p class="insight-card__text">
+                            Analyzed 20+ fintech competitors to identify gaps and
+                            opportunities in the visual landscape.
+                        </p>
+                    </div>
+                    <div class="insight-card reveal reveal--delay-3">
+                        <span class="insight-card__icon" aria-hidden="true">
+                            <i class="fa-regular fa-bullseye"></i>
+                        </span>
+                        <h3 class="insight-card__title">Brand Positioning</h3>
+                        <p class="insight-card__text">
+                            Defined a unique position that balances innovation with
+                            trustworthiness — "Technology You Can Count On."
+                        </p>
+                    </div>
+                    <div class="insight-card reveal reveal--delay-4">
+                        <span class="insight-card__icon" aria-hidden="true">
+                            <i class="fa-regular fa-pen-ruler"></i>
+                        </span>
+                        <h3 class="insight-card__title">User Testing</h3>
+                        <p class="insight-card__text">
+                            Conducted 5 rounds of user testing on early concepts to
+                            validate direction before finalizing.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        MOODBOARD
+        ============================================================ -->
+        <section class="section section--alt" id="moodboard" aria-label="Moodboard">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-header__label">✦ Inspiration</span>
+                    <h2 class="section-header__title">Mood <span class="gradient-text">Board</span></h2>
+                    <p class="section-header__subtitle">Visual inspiration that shaped the brand direction.</p>
+                </div>
+
+                <div class="image-grid image-grid--3">
+                    <div class="image-grid__item reveal reveal--delay-1">
+                        <div class="placeholder-content">
+                            <i class="fa-regular fa-image" aria-hidden="true"></i>
+                            <span>Mood 01</span>
+                        </div>
+                    </div>
+                    <div class="image-grid__item reveal reveal--delay-2">
+                        <div class="placeholder-content">
+                            <i class="fa-regular fa-image" aria-hidden="true"></i>
+                            <span>Mood 02</span>
+                        </div>
+                    </div>
+                    <div class="image-grid__item reveal reveal--delay-3">
+                        <div class="placeholder-content">
+                            <i class="fa-regular fa-image" aria-hidden="true"></i>
+                            <span>Mood 03</span>
+                        </div>
+                    </div>
+                    <div class="image-grid__item reveal reveal--delay-2">
+                        <div class="placeholder-content">
+                            <i class="fa-regular fa-image" aria-hidden="true"></i>
+                            <span>Mood 04</span>
+                        </div>
+                    </div>
+                    <div class="image-grid__item reveal reveal--delay-3">
+                        <div class="placeholder-content">
+                            <i class="fa-regular fa-image" aria-hidden="true"></i>
+                            <span>Mood 05</span>
+                        </div>
+                    </div>
+                    <div class="image-grid__item reveal reveal--delay-4">
+                        <div class="placeholder-content">
+                            <i class="fa-regular fa-image" aria-hidden="true"></i>
+                            <span>Mood 06</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        SKETCHES
+        ============================================================ -->
+        <section class="section" id="sketches" aria-label="Sketches">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-header__label">✦ Ideation</span>
+                    <h2 class="section-header__title">Sketches &amp; <span class="gradient-text">Concepts</span></h2>
+                    <p class="section-header__subtitle">Exploring ideas through hand-drawn sketches and early iterations.</p>
+                </div>
+
+                <div class="image-grid image-grid--3">
+                    <div class="image-grid__item reveal reveal--delay-1">
+                        <div class="placeholder-content">
+                            <i class="fa-regular fa-pen-fancy" aria-hidden="true"></i>
+                            <span>Sketch 01</span>
+                        </div>
+                    </div>
+                    <div class="image-grid__item reveal reveal--delay-2">
+                        <div class="placeholder-content">
+                            <i class="fa-regular fa-pen-fancy" aria-hidden="true"></i>
+                            <span>Sketch 02</span>
+                        </div>
+                    </div>
+                    <div class="image-grid__item reveal reveal--delay-3">
+                        <div class="placeholder-content">
+                            <i class="fa-regular fa-pen-fancy" aria-hidden="true"></i>
+                            <span>Sketch 03</span>
+                        </div>
+                    </div>
+                    <div class="image-grid__item reveal reveal--delay-2">
+                        <div class="placeholder-content">
+                            <i class="fa-regular fa-pen-fancy" aria-hidden="true"></i>
+                            <span>Sketch 04</span>
+                        </div>
+                    </div>
+                    <div class="image-grid__item reveal reveal--delay-3">
+                        <div class="placeholder-content">
+                            <i class="fa-regular fa-pen-fancy" aria-hidden="true"></i>
+                            <span>Sketch 05</span>
+                        </div>
+                    </div>
+                    <div class="image-grid__item reveal reveal--delay-4">
+                        <div class="placeholder-content">
+                            <i class="fa-regular fa-pen-fancy" aria-hidden="true"></i>
+                            <span>Sketch 06</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        WIREFRAMES
+        ============================================================ -->
+        <section class="section section--alt" id="wireframes" aria-label="Wireframes">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-header__label">✦ Structure</span>
+                    <h2 class="section-header__title">Wireframes &amp; <span class="gradient-text">Layouts</span></h2>
+                    <p class="section-header__subtitle">Planning the visual architecture and user experience.</p>
+                </div>
+
+                <div class="image-grid image-grid--2">
+                    <div class="image-grid__item reveal reveal--delay-1">
+                        <div class="placeholder-content">
+                            <i class="fa-regular fa-grid-2" aria-hidden="true"></i>
+                            <span>Wireframe 01</span>
+                        </div>
+                    </div>
+                    <div class="image-grid__item reveal reveal--delay-2">
+                        <div class="placeholder-content">
+                            <i class="fa-regular fa-grid-2" aria-hidden="true"></i>
+                            <span>Wireframe 02</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        COLOR PALETTE
+        ============================================================ -->
+        <section class="section" id="colors" aria-label="Color palette">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-header__label">✦ Palette</span>
+                    <h2 class="section-header__title">Color <span class="gradient-text">System</span></h2>
+                    <p class="section-header__subtitle">The colors that define the NovaTech brand identity.</p>
+                </div>
+
+                <div class="palette-grid reveal">
+                    <div class="palette-swatch">
+                        <div class="palette-swatch__color" style="background: #0A1628;"></div>
+                        <span class="palette-swatch__hex">#0A1628</span>
+                        <span style="font-size:0.7rem;color:var(--color-gray-muted);">Primary</span>
+                    </div>
+                    <div class="palette-swatch">
+                        <div class="palette-swatch__color" style="background: #1A3A5C;"></div>
+                        <span class="palette-swatch__hex">#1A3A5C</span>
+                        <span style="font-size:0.7rem;color:var(--color-gray-muted);">Secondary</span>
+                    </div>
+                    <div class="palette-swatch">
+                        <div class="palette-swatch__color" style="background: #00D4FF;"></div>
+                        <span class="palette-swatch__hex">#00D4FF</span>
+                        <span style="font-size:0.7rem;color:var(--color-gray-muted);">Accent</span>
+                    </div>
+                    <div class="palette-swatch">
+                        <div class="palette-swatch__color" style="background: #FFFFFF;"></div>
+                        <span class="palette-swatch__hex">#FFFFFF</span>
+                        <span style="font-size:0.7rem;color:var(--color-gray-muted);">Text</span>
+                    </div>
+                    <div class="palette-swatch">
+                        <div class="palette-swatch__color" style="background: #6A8EAB;"></div>
+                        <span class="palette-swatch__hex">#6A8EAB</span>
+                        <span style="font-size:0.7rem;color:var(--color-gray-muted);">Support</span>
+                    </div>
+                    <div class="palette-swatch">
+                        <div class="palette-swatch__color" style="background: #00FF87;"></div>
+                        <span class="palette-swatch__hex">#00FF87</span>
+                        <span style="font-size:0.7rem;color:var(--color-gray-muted);">Success</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        TYPOGRAPHY
+        ============================================================ -->
+        <section class="section section--alt" id="typography" aria-label="Typography">
+            <div class="container container--narrow">
+                <div class="section-header reveal">
+                    <span class="section-header__label">✦ Type</span>
+                    <h2 class="section-header__title">Typography <span class="gradient-text">System</span></h2>
+                    <p class="section-header__subtitle">The fonts that give NovaTech its voice.</p>
+                </div>
+
+                <div class="typo-showcase reveal">
+                    <div class="typo-showcase__item">
+                        <span class="label">Heading Font</span>
+                        <span class="display-font" style="font-family: 'Space Grotesk', sans-serif;">
+                            Space Grotesk
+                        </span>
+                        <span style="font-size:0.85rem;color:var(--color-gray-muted);">
+                            Bold, geometric, futuristic
+                        </span>
+                    </div>
+                    <div class="typo-showcase__item">
+                        <span class="label">Body Font</span>
+                        <span class="body-font" style="font-family: 'Inter', sans-serif;">
+                            Inter
+                        </span>
+                        <span style="font-size:0.85rem;color:var(--color-gray-muted);">
+                            Clean, readable, modern
+                        </span>
+                    </div>
+                    <div class="typo-showcase__item" style="grid-column: span 2;">
+                        <span class="label">Sample</span>
+                        <div style="display:flex;flex-direction:column;gap:var(--sp-2);">
+                            <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:2rem;color:var(--color-white);">
+                                NovaTech — The Future of Finance
+                            </span>
+                            <span style="font-family:'Inter',sans-serif;font-weight:400;font-size:1rem;color:var(--color-gray);">
+                                Building trust through innovative technology and human-centered design.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        DESIGN PROCESS
+        ============================================================ -->
+        <section class="section" id="process" aria-label="Design process">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-header__label">✦ Process</span>
+                    <h2 class="section-header__title">Design <span class="gradient-text">Journey</span></h2>
+                    <p class="section-header__subtitle">The step-by-step process behind the final brand identity.</p>
+                </div>
+
+                <div class="process-steps">
+                    <div class="process-step reveal reveal--delay-1">
+                        <span class="process-step__number">01</span>
+                        <h3 class="process-step__title">Discovery</h3>
+                        <p class="process-step__desc">
+                            Deep-dive into NovaTech's vision, mission, and target audience.
+                            Stakeholder interviews and market research.
+                        </p>
+                    </div>
+                    <div class="process-step reveal reveal--delay-2">
+                        <span class="process-step__number">02</span>
+                        <h3 class="process-step__title">Concept Development</h3>
+                        <p class="process-step__desc">
+                            30+ initial sketches, 5 refined directions, and 3 final concepts
+                            presented to the client.
+                        </p>
+                    </div>
+                    <div class="process-step reveal reveal--delay-3">
+                        <span class="process-step__number">03</span>
+                        <h3 class="process-step__title">Refinement</h3>
+                        <p class="process-step__desc">
+                            Iterative refinement based on feedback. Color palette,
+                            typography, and icon systems developed in parallel.
+                        </p>
+                    </div>
+                    <div class="process-step reveal reveal--delay-4">
+                        <span class="process-step__number">04</span>
+                        <h3 class="process-step__title">Delivery</h3>
+                        <p class="process-step__desc">
+                            Final brand guide, digital assets, and presentation decks
+                            delivered with full implementation support.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        MOCKUPS
+        ============================================================ -->
+        <section class="section section--alt" id="mockups" aria-label="Mockups">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-header__label">✦ Visuals</span>
+                    <h2 class="section-header__title">Mockups &amp; <span class="gradient-text">Applications</span></h2>
+                    <p class="section-header__subtitle">The brand identity applied across various touchpoints.</p>
+                </div>
+
+                <div class="mockup-grid">
+                    <div class="mockup-card reveal reveal--delay-1">
+                        <div class="placeholder-content">
+                            <i class="fa-regular fa-display" aria-hidden="true"></i>
+                            <span>Website Mockup</span>
+                        </div>
+                    </div>
+                    <div class="mockup-card reveal reveal--delay-2">
+                        <div class="placeholder-content">
+                            <i class="fa-regular fa-mobile-screen" aria-hidden="true"></i>
+                            <span>Mobile App</span>
+                        </div>
+                    </div>
+                    <div class="mockup-card reveal reveal--delay-3">
+                        <div class="placeholder-content">
+                            <i class="fa-regular fa-id-card" aria-hidden="true"></i>
+                            <span>Business Cards</span>
+                        </div>
+                    </div>
+                    <div class="mockup-card reveal reveal--delay-2">
+                        <div class="placeholder-content">
+                            <i class="fa-regular fa-presentation-screen" aria-hidden="true"></i>
+                            <span>Pitch Deck</span>
+                        </div>
+                    </div>
+                    <div class="mockup-card reveal reveal--delay-3">
+                        <div class="placeholder-content">
+                            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                            <span>Email Templates</span>
+                        </div>
+                    </div>
+                    <div class="mockup-card reveal reveal--delay-4">
+                        <div class="placeholder-content">
+                            <i class="fa-regular fa-sign" aria-hidden="true"></i>
+                            <span>Brand Signage</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        BEFORE & AFTER
+        ============================================================ -->
+        <section class="section" id="before-after" aria-label="Before and after comparison">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-header__label">✦ Transformation</span>
+                    <h2 class="section-header__title">Before &amp; <span class="gradient-text">After</span></h2>
+                    <p class="section-header__subtitle">The visual evolution from old to new brand identity.</p>
+                </div>
+
+                <div class="before-after-grid">
+                    <div class="before-after-card reveal reveal--delay-1">
+                        <span class="before-after-card__label before-after-card__label--before">Before</span>
+                        <div class="placeholder-content">
+                            <i class="fa-regular fa-circle-exclamation" aria-hidden="true"></i>
+                            <span>Outdated, generic identity</span>
+                        </div>
+                    </div>
+                    <div class="before-after-card reveal reveal--delay-2">
+                        <span class="before-after-card__label before-after-card__label--after">After</span>
+                        <div class="placeholder-content">
+                            <i class="fa-regular fa-circle-check" aria-hidden="true"></i>
+                            <span>Modern, distinctive brand system</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        FINAL RESULT
+        ============================================================ -->
+        <section class="section section--alt" id="results" aria-label="Final results">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-header__label">✦ Impact</span>
+                    <h2 class="section-header__title">Final <span class="gradient-text">Results</span></h2>
+                    <p class="section-header__subtitle">The measurable outcomes of the brand identity project.</p>
+                </div>
+
+                <div class="result-stats">
+                    <div class="result-stat reveal reveal--delay-1">
+                        <span class="result-stat__number">35%</span>
+                        <span class="result-stat__label">Increase in User Trust</span>
+                    </div>
+                    <div class="result-stat reveal reveal--delay-2">
+                        <span class="result-stat__number">$2.5M</span>
+                        <span class="result-stat__label">Series A Funding Secured</span>
+                    </div>
+                    <div class="result-stat reveal reveal--delay-3">
+                        <span class="result-stat__number">5★</span>
+                        <span class="result-stat__label">Client Rating</span>
+                    </div>
+                    <div class="result-stat reveal reveal--delay-4">
+                        <span class="result-stat__number">92%</span>
+                        <span class="result-stat__label">Brand Recall Rate</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        CLIENT TESTIMONIAL
+        ============================================================ -->
+        <section class="section" id="testimonial" aria-label="Client testimonial">
+            <div class="container container--narrow">
+                <div class="testimonial-block reveal">
+                    <blockquote class="testimonial-block__quote">
+                        Hirusha didn't just design a logo—he built a visual language that
+                        helped us secure our Series A funding. His attention to detail and
+                        strategic thinking are unmatched. Working with him was a game-changer
+                        for our brand.
+                    </blockquote>
+                    <div class="testimonial-block__author">
+                        <div class="testimonial-block__avatar">SL</div>
+                        <div>
+                            <div class="testimonial-block__name">Sarah Li</div>
+                            <div class="testimonial-block__role">CMO, NovaTech</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        RELATED PROJECTS
+        ============================================================ -->
+        <section class="section section--alt" id="related" aria-label="Related projects">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-header__label">✦ Explore More</span>
+                    <h2 class="section-header__title">Related <span class="gradient-text">Projects</span></h2>
+                    <p class="section-header__subtitle">Similar work you might find interesting.</p>
+                </div>
+
+                <div class="related-grid">
+                    <a href="project-detail.html" class="related-card reveal reveal--delay-1">
+                        <div class="placeholder-content">
+                            <i class="fa-regular fa-building" aria-hidden="true"></i>
+                            <span class="related-card__category">Branding</span>
+                            <span class="related-card__title">AstraZen — Rebrand</span>
+                            <span class="related-card__arrow"><i class="fa-regular fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                    <a href="project-detail.html" class="related-card reveal reveal--delay-2">
+                        <div class="placeholder-content">
+                            <i class="fa-regular fa-compass" aria-hidden="true"></i>
+                            <span class="related-card__category">Logo</span>
+                            <span class="related-card__title">Verdant — Organic Skincare</span>
+                            <span class="related-card__arrow"><i class="fa-regular fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                    <a href="project-detail.html" class="related-card reveal reveal--delay-3">
+                        <div class="placeholder-content">
+                            <i class="fa-regular fa-chart-line" aria-hidden="true"></i>
+                            <span class="related-card__category">Digital</span>
+                            <span class="related-card__title">FinTrack — UI Design</span>
+                            <span class="related-card__arrow"><i class="fa-regular fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        NEXT PROJECT CTA
+        ============================================================ -->
+        <section class="section" id="next-project" aria-label="Next project">
+            <div class="container container--narrow">
+                <div class="next-project reveal">
+                    <span class="next-project__label">Next Project</span>
+                    <h2 class="next-project__title">AstraZen — Rebrand</h2>
+                    <a href="project-detail.html" class="btn btn--secondary">
+                        <span>View Project</span>
+                        <i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        CTA SECTION
+        ============================================================ -->
+        <section class="section section--alt cta-section" id="cta" aria-label="Call to action">
+            <div class="container">
+                <div class="cta-section__inner reveal">
+                    <h2 class="cta-section__title">
+                        Ready to build <span class="highlight">something iconic</span>?
+                    </h2>
+                    <p class="cta-section__subtitle">
+                        I'm always excited to collaborate on new projects.
+                        Let's bring your vision to life with the same level of
+                        care and strategy as NovaTech.
+                    </p>
+                    <div class="cta-section__actions">
+                        <a href="contact.html" class="btn btn--primary">
+                            <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+                            <span>Start Your Project</span>
+                        </a>
+                        <a href="portfolio.html" class="btn btn--secondary">
+                            <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                            View All Work
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        FOOTER
+        ============================================================ -->
+        <footer class="footer" role="contentinfo" aria-label="Site footer">
+            <div class="container">
+                <div class="footer__grid">
+                    <div class="footer__brand">
+                        <a href="index.html" class="footer__logo" aria-label="HP_ART — Homepage">
+                            <span class="footer__logo-icon" aria-hidden="true">✦</span>
+                            HP_ART
+                        </a>
+                        <p class="footer__tagline">Crafting iconic brands for the next generation. Where strategy meets visual impact.</p>
+                        <span class="footer__location">
+                            <i class="fa-regular fa-location-dot" aria-hidden="true"></i>
+                            Kosgoda, Sri Lanka
+                        </span>
+                    </div>
+
+                    <div>
+                        <h4 class="footer__heading">Quick Links</h4>
+                        <ul class="footer__links" role="list">
+                            <li role="listitem"><a href="index.html" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Home</a></li>
+                            <li role="listitem"><a href="about.html" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> About</a></li>
+                            <li role="listitem"><a href="portfolio.html" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Portfolio</a></li>
+                            <li role="listitem"><a href="services.html" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Services</a></li>
+                            <li role="listitem"><a href="contact.html" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="footer__heading">Services</h4>
+                        <ul class="footer__links" role="list">
+                            <li role="listitem"><a href="services.html#logo" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Logo Design</a></li>
+                            <li role="listitem"><a href="services.html#brand" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Brand Identity</a></li>
+                            <li role="listitem"><a href="services.html#print" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Print Design</a></li>
+                            <li role="listitem"><a href="services.html#social" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Social Media</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer__newsletter">
+                        <h4 class="footer__heading">Stay Connected</h4>
+                        <div class="footer__social" role="list" aria-label="Social media links">
+                            <a href="https://www.facebook.com/share/18TJGMPvNk/" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="Facebook">
+                                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                                <span class="tooltip">Facebook</span>
+                            </a>
+                            <a href="https://www.linkedin.com/in/hirusha-praveen-bb4028347" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="LinkedIn">
+                                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                                <span class="tooltip">LinkedIn</span>
+                            </a>
+                            <a href="https://github.com/hirushapraveen-hp" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="GitHub">
+                                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                <span class="tooltip">GitHub</span>
+                            </a>
+                            <a href="https://wa.me/94754431282" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="WhatsApp">
+                                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                                <span class="tooltip">WhatsApp</span>
+                            </a>
+                            <a href="https://dribbble.com/" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="Dribbble">
+                                <i class="fa-brands fa-dribbble" aria-hidden="true"></i>
+                                <span class="tooltip">Dribbble</span>
+                            </a>
+                            <a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="Behance">
+                                <i class="fa-brands fa-behance" aria-hidden="true"></i>
+                                <span class="tooltip">Behance</span>
+                            </a>
+                        </div>
+                        <p>Subscribe for design insights &amp; updates.</p>
+                        <form class="footer__newsletter-form" id="newsletterForm" novalidate>
+                            <input type="email" class="footer__newsletter-input" id="newsletterInput" placeholder="Enter your email" aria-label="Email address for newsletter" required />
+                            <button type="submit" class="footer__newsletter-btn" id="newsletterBtn">
+                                <i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Subscribe
+                            </button>
+                        </form>
+                        <div class="footer__newsletter-message" id="newsletterMessage" role="status" aria-live="polite"></div>
+                    </div>
+                </div>
+
+                <div class="footer__bottom">
+                    <p class="footer__copyright">
+                        &copy; 2026 HP_ART — Crafted with <span class="heart" aria-hidden="true">❤️</span> in Sri Lanka
+                    </p>
+                    <div class="footer__legal">
+                        <a href="#" class="footer__legal-link">Privacy Policy</a>
+                        <a href="#" class="footer__legal-link">Terms of Service</a>
+                        <a href="/sitemap.xml" class="footer__legal-link">Sitemap</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div><!-- /main-content -->
+
+    <!-- ============================================================
+    BACK TO TOP BUTTON
+    ============================================================ -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top of page">
+        <svg class="back-to-top__svg" viewBox="0 0 56 56" aria-hidden="true">
+            <defs>
+                <linearGradient id="backToTopGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#00E5FF" />
+                    <stop offset="50%" stop-color="#4F8CFF" />
+                    <stop offset="100%" stop-color="#8A5CFF" />
+                </linearGradient>
+            </defs>
+            <circle class="back-to-top__svg-background" cx="28" cy="28" r="24" />
+            <circle class="back-to-top__svg-progress" id="progressRing" cx="28" cy="28" r="24" stroke-dasharray="150.8" stroke-dashoffset="150.8" />
+        </svg>
+        <span class="back-to-top__inner">
+            <span class="back-to-top__icon">
+                <i class="fa-regular fa-arrow-up" aria-hidden="true"></i>
+            </span>
+        </span>
+        <span class="back-to-top__tooltip" aria-hidden="true">Back to Top</span>
+    </button>
+
+    <!-- ============================================================
+    JAVASCRIPT
+    ============================================================ -->
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/loader.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

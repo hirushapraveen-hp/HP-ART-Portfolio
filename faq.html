@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQ — HP_ART | Frequently Asked Questions</title>
+    <meta name="description" content="Find answers to frequently asked questions about HP_ART's design services, pricing, process, timelines, and more. Get clarity before starting your project." />
+    <meta name="keywords" content="FAQ, design questions, logo design pricing, brand identity process, graphic design FAQs, HP_ART, Hirusha Praveen" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hp-art.com/faq.html" />
+    <meta property="og:title" content="FAQ — HP_ART | Frequently Asked Questions" />
+    <meta property="og:description" content="Find answers to frequently asked questions about design services, pricing, process, and timelines." />
+    <meta property="og:image" content="https://hp-art.com/assets/images/og-images/og-faq.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="HP_ART" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@hp_art" />
+    <meta name="twitter:creator" content="@hp_art" />
+    <meta name="twitter:title" content="FAQ — HP_ART | Frequently Asked Questions" />
+    <meta name="twitter:description" content="Find answers to frequently asked questions about design services, pricing, process, and timelines." />
+    <meta name="twitter:image" content="https://hp-art.com/assets/images/og-images/og-faq.jpg" />
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://hp-art.com/faq.html" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="assets/images/favicon/site.webmanifest" />
+
+    <!-- Google Fonts Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Critical CSS -->
+    <style>
+        /* Critical: Prevent flash of unstyled content, ensure loading screen shows */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0B0B0F;
+            color: #FFFFFF;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0B0B0F;
+            transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                visibility 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: opacity, visibility;
+        }
+        .loader--hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .loader__content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            padding: 48px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+        }
+        .loader__logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 2.8rem;
+            color: #FFFFFF;
+            letter-spacing: -0.02em;
+            animation: logoPulse 2.4s ease-in-out infinite;
+        }
+        .loader__logo-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #8A5CFF, #4F8CFF);
+            color: #FFFFFF;
+            font-size: 1.5rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .loader__logo-sub {
+            font-weight: 400;
+            color: #B8BCCB;
+            font-size: 0.9rem;
+        }
+        .loader__progress {
+            width: 100%;
+            max-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        .loader__progress-bar {
+            width: 100%;
+            height: 3px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            overflow: hidden;
+        }
+        .loader__progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #00E5FF, #4F8CFF, #8A5CFF);
+            background-size: 300% 100%;
+            animation: progressGradient 2s ease-in-out infinite;
+            transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        @keyframes progressGradient {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+        @keyframes logoPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.85; transform: scale(0.98); }
+        }
+        .loader__progress-text {
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 0.8rem;
+            color: #6A6A8A;
+            letter-spacing: 0.06em;
+            font-variant-numeric: tabular-nums;
+        }
+        .loader__progress-text .percentage {
+            color: #00E5FF;
+            font-weight: 600;
+        }
+        .loader__status {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            color: #6A6A8A;
+            min-height: 24px;
+        }
+        .loader__status .highlight {
+            color: #00E5FF;
+            font-weight: 500;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .loader__logo,
+            .loader__progress-fill {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+            .loader__progress-fill {
+                transition-duration: 0.01ms !important;
+            }
+        }
+        .skip-link {
+            position: absolute;
+            top: -100%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 24px;
+            background: #00E5FF;
+            color: #0B0B0F;
+            border-radius: 0 0 8px 8px;
+            z-index: 10000;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            text-decoration: none;
+            transition: top 0.2s;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+    </style>
+
+    <!-- Non-critical CSS (async load) -->
+    <link rel="preload" as="style" href="assets/css/style.css" onload="this.rel='stylesheet'" />
+    <noscript>
+        <link rel="stylesheet" href="assets/css/style.css" />
+    </noscript>
+
+</head>
+<body>
+
+    <!-- ============================================================
+    SKIP LINK
+    ============================================================ -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- ============================================================
+    LOADING SCREEN
+    ============================================================ -->
+    <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Page loading">
+        <div class="loader__content">
+            <div class="loader__logo" aria-hidden="true">
+                <span class="loader__logo-icon">✦</span>
+                HP_ART
+                <span class="loader__logo-sub">| Hirusha</span>
+            </div>
+            <div class="loader__progress">
+                <div class="loader__progress-bar">
+                    <div class="loader__progress-fill" id="progressFill"></div>
+                </div>
+                <div class="loader__progress-text">
+                    Loading <span class="percentage" id="progressText">0%</span>
+                </div>
+            </div>
+            <div class="loader__status" id="statusMessage">
+                <span class="highlight">✦</span> Preparing the experience...
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    PAGE CONTENT
+    ============================================================ -->
+    <div id="main-content">
+
+        <!-- ============================================================
+        NAVBAR
+        ============================================================ -->
+        <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+            <div class="container navbar__inner">
+                <a href="index.html" class="navbar__logo" aria-label="HP_ART — Homepage">
+                    <span class="navbar__logo-icon" aria-hidden="true">✦</span>
+                    HP_ART
+                    <span class="navbar__logo-sub">| Hirusha</span>
+                </a>
+
+                <button class="navbar__toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </button>
+
+                <ul class="navbar__links" id="navLinks" role="menubar">
+                    <li role="none"><a href="index.html" class="navbar__link" role="menuitem">Home</a></li>
+                    <li role="none"><a href="about.html" class="navbar__link" role="menuitem">About</a></li>
+                    <li role="none"><a href="portfolio.html" class="navbar__link" role="menuitem">Portfolio</a></li>
+                    <li role="none"><a href="services.html" class="navbar__link" role="menuitem">Services</a></li>
+                    <li role="none"><a href="contact.html" class="navbar__link navbar__link--cta" role="menuitem">
+                            <i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Let's Talk
+                        </a></li>
+                </ul>
+            </div>
+
+            <!-- Mobile Menu Overlay -->
+            <div class="navbar__mobile-overlay" id="mobileOverlay" aria-hidden="true"></div>
+
+            <!-- Mobile Menu Panel -->
+            <div class="navbar__mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-labelledby="mobileMenuHeading">
+                <h2 id="mobileMenuHeading" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0;">
+                    Mobile Navigation Menu
+                </h2>
+                <a href="index.html" class="navbar__mobile-link" aria-current="page">
+                    <i class="fa-regular fa-house" aria-hidden="true"></i> Home
+                </a>
+                <a href="about.html" class="navbar__mobile-link">
+                    <i class="fa-regular fa-user" aria-hidden="true"></i> About
+                </a>
+                <a href="portfolio.html" class="navbar__mobile-link">
+                    <i class="fa-regular fa-grid-2" aria-hidden="true"></i> Portfolio
+                </a>
+                <a href="services.html" class="navbar__mobile-link">
+                    <i class="fa-regular fa-list" aria-hidden="true"></i> Services
+                </a>
+                <a href="contact.html" class="navbar__mobile-link navbar__mobile-link--cta">
+                    <i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Let's Talk
+                </a>
+                <p class="navbar__mobile-close-hint">
+                    <i class="fa-regular fa-keyboard" aria-hidden="true"></i>
+                    Press <kbd>Esc</kbd> to close
+                </p>
+            </div>
+        </nav>
+
+        <!-- ============================================================
+        FAQ HERO
+        ============================================================ -->
+        <section class="faq-hero" id="faq-hero" aria-label="FAQ page hero">
+            <div class="faq-hero__aurora" aria-hidden="true">
+                <div class="faq-hero__aurora-layer faq-hero__aurora-layer--1"></div>
+                <div class="faq-hero__aurora-layer faq-hero__aurora-layer--2"></div>
+                <div class="faq-hero__aurora-layer faq-hero__aurora-layer--3"></div>
+            </div>
+
+            <div class="container">
+                <div class="faq-hero__inner">
+                    <div class="faq-hero__badge reveal">
+                        <span class="faq-hero__badge-dot" aria-hidden="true"></span>
+                        Got Questions?
+                    </div>
+
+                    <h1 class="faq-hero__title reveal reveal--delay-1">
+                        Frequently Asked <span class="highlight">Questions</span>
+                    </h1>
+
+                    <p class="faq-hero__subtitle reveal reveal--delay-2">
+                        Find answers to the most common questions about my process,
+                        pricing, timelines, and how we can work together to bring
+                        your brand to life.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        FAQ CONTENT
+        ============================================================ -->
+        <section class="section" id="faq-content" aria-label="Frequently asked questions">
+            <div class="container container--narrow">
+
+                <!-- ============================================================
+                SEARCH & CATEGORIES
+                ============================================================ -->
+                <div class="faq-controls reveal">
+                    <!-- Search -->
+                    <div class="faq-search" role="search">
+                        <i class="fa-regular fa-magnifying-glass faq-search__icon" aria-hidden="true"></i>
+                        <input
+                        type="text"
+                        class="faq-search__input"
+                        id="faqSearch"
+                        placeholder="Search for answers..."
+                        aria-label="Search frequently asked questions"
+                        autocomplete="off"
+                        />
+                        <button class="faq-search__clear" id="searchClear" aria-label="Clear search">
+                            <i class="fa-regular fa-xmark" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <div class="faq-search__results-count" id="resultsCount" aria-live="polite"></div>
+
+                    <!-- Categories -->
+                    <div class="faq-categories" role="tablist" aria-label="Filter FAQs by category">
+                        <button class="faq-category-btn faq-category-btn--active" role="tab" aria-selected="true"
+                        data-category="all" id="cat-all">
+                        All
+                        <span class="count">18</span>
+                    </button>
+                    <button class="faq-category-btn" role="tab" aria-selected="false"
+                    data-category="pricing" id="cat-pricing">
+                    Pricing
+                    <span class="count">4</span>
+                </button>
+                <button class="faq-category-btn" role="tab" aria-selected="false"
+                data-category="process" id="cat-process">
+                Process
+                <span class="count">4</span>
+            </button>
+            <button class="faq-category-btn" role="tab" aria-selected="false"
+            data-category="timeline" id="cat-timeline">
+            Timeline
+            <span class="count">3</span>
+        </button>
+        <button class="faq-category-btn" role="tab" aria-selected="false"
+        data-category="deliverables" id="cat-deliverables">
+        Deliverables
+        <span class="count">4</span>
+    </button>
+    <button class="faq-category-btn" role="tab" aria-selected="false"
+    data-category="general" id="cat-general">
+    General
+    <span class="count">3</span>
+</button>
+</div>
+</div>
+
+<!-- ============================================================
+FAQ ACCORDION — 18 Questions
+============================================================ -->
+<div class="faq-list" id="faqList" role="list">
+
+    <!-- ====== CATEGORY: Pricing ====== -->
+
+    <!-- Q1 -->
+    <div class="faq-item reveal reveal--delay-1" role="listitem" data-category="pricing">
+        <button class="faq-item__question" aria-expanded="false" aria-controls="faq1-answer">
+            <span class="faq-item__question-text">
+                <span class="faq-item__category-tag">Pricing</span>
+                How much does a logo design cost?
+            </span>
+            <span class="icon" aria-hidden="true"><i class="fa-regular fa-chevron-down"></i></span>
+        </button>
+        <div class="faq-item__answer" id="faq1-answer" role="region">
+            <p>
+                Logo design starts at <strong>$300</strong> for a single concept with 2 revisions.
+                For a more comprehensive package with multiple concepts, a full brand guide,
+                and additional assets, prices range from <strong>$500 to $1,500</strong>.
+                Every project is unique, so I offer custom quotes based on your specific needs.
+            </p>
+        </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="faq-item reveal reveal--delay-2" role="listitem" data-category="pricing">
+        <button class="faq-item__question" aria-expanded="false" aria-controls="faq2-answer">
+            <span class="faq-item__question-text">
+                <span class="faq-item__category-tag">Pricing</span>
+                What is included in a full brand identity package?
+            </span>
+            <span class="icon" aria-hidden="true"><i class="fa-regular fa-chevron-down"></i></span>
+        </button>
+        <div class="faq-item__answer" id="faq2-answer" role="region">
+            <p>
+                A full brand identity package typically includes:
+            </p>
+            <ul>
+                <li><strong>Primary logo</strong> + 2-3 variations (sub-mark, icon, wordmark)</li>
+                <li><strong>Complete color palette</strong> with hex codes and usage guidelines</li>
+                <li><strong>Typography system</strong> – primary and secondary fonts</li>
+                <li><strong>Brand guidelines</strong> document (PDF) with usage rules</li>
+                <li><strong>Social media kit</strong> – profile images, cover art, post templates</li>
+                <li><strong>Business card design</strong> and stationery mockups</li>
+                <li><strong>Source files</strong> in AI, EPS, PNG, SVG, and PDF formats</li>
+            </ul>
+            <p>
+                Prices start at <strong>$800</strong> and vary based on scope and deliverables.
+            </p>
+        </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="faq-item reveal reveal--delay-3" role="listitem" data-category="pricing">
+        <button class="faq-item__question" aria-expanded="false" aria-controls="faq3-answer">
+            <span class="faq-item__question-text">
+                <span class="faq-item__category-tag">Pricing</span>
+                Do you offer payment plans?
+            </span>
+            <span class="icon" aria-hidden="true"><i class="fa-regular fa-chevron-down"></i></span>
+        </button>
+        <div class="faq-item__answer" id="faq3-answer" role="region">
+            <p>
+                Yes, I offer flexible payment options for larger projects. Typically,
+                I require a <strong>50% deposit</strong> to start the project, with the
+                remaining 50% due upon final delivery. For projects over $1,500,
+                I can arrange a <strong>3-part payment plan</strong> (30% deposit,
+                40% at concept approval, 30% at final delivery).
+            </p>
+        </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="faq-item reveal reveal--delay-4" role="listitem" data-category="pricing">
+        <button class="faq-item__question" aria-expanded="false" aria-controls="faq4-answer">
+            <span class="faq-item__question-text">
+                <span class="faq-item__category-tag">Pricing</span>
+                Are there any hidden fees?
+            </span>
+            <span class="icon" aria-hidden="true"><i class="fa-regular fa-chevron-down"></i></span>
+        </button>
+        <div class="faq-item__answer" id="faq4-answer" role="region">
+            <p>
+                No, I believe in <strong>complete transparency</strong>. The price we agree on
+                is the final price. There are no hidden fees for revisions, file delivery,
+                or project management. Additional scope changes may be discussed and
+                quoted separately if they go beyond the original brief.
+            </p>
+        </div>
+    </div>
+
+    <!-- ====== CATEGORY: Process ====== -->
+
+    <!-- Q5 -->
+    <div class="faq-item reveal reveal--delay-1" role="listitem" data-category="process">
+        <button class="faq-item__question" aria-expanded="false" aria-controls="faq5-answer">
+            <span class="faq-item__question-text">
+                <span class="faq-item__category-tag">Process</span>
+                What is your design process like?
+            </span>
+            <span class="icon" aria-hidden="true"><i class="fa-regular fa-chevron-down"></i></span>
+        </button>
+        <div class="faq-item__answer" id="faq5-answer" role="region">
+            <p>
+                My process is designed to be collaborative and transparent:
+            </p>
+            <ul>
+                <li><strong>Discovery:</strong> We discuss your vision, goals, audience, and competitors.</li>
+                <li><strong>Research:</strong> I dive deep into your industry and gather inspiration.</li>
+                <li><strong>Concept Development:</strong> I create 3-5 initial concepts for your review.</li>
+                <li><strong>Refinement:</strong> We refine the chosen direction through feedback.</li>
+                <li><strong>Finalization:</strong> I deliver polished, production-ready files.</li>
+            </ul>
+            <p>
+                You'll be involved at every stage, and I provide regular updates.
+            </p>
+        </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="faq-item reveal reveal--delay-2" role="listitem" data-category="process">
+        <button class="faq-item__question" aria-expanded="false" aria-controls="faq6-answer">
+            <span class="faq-item__question-text">
+                <span class="faq-item__category-tag">Process</span>
+                How many revisions do I get?
+            </span>
+            <span class="icon" aria-hidden="true"><i class="fa-regular fa-chevron-down"></i></span>
+        </button>
+        <div class="faq-item__answer" id="faq6-answer" role="region">
+            <p>
+                Most packages include <strong>up to 3 rounds of revisions</strong> on the selected
+                concept. This allows us to refine the design until it perfectly aligns with
+                your vision. Additional revisions are available for a small fee if needed.
+                I always aim to get it right the first time through clear communication.
+            </p>
+        </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="faq-item reveal reveal--delay-3" role="listitem" data-category="process">
+        <button class="faq-item__question" aria-expanded="false" aria-controls="faq7-answer">
+            <span class="faq-item__question-text">
+                <span class="faq-item__category-tag">Process</span>
+                How do we communicate during the project?
+            </span>
+            <span class="icon" aria-hidden="true"><i class="fa-regular fa-chevron-down"></i></span>
+        </button>
+        <div class="faq-item__answer" id="faq7-answer" role="region">
+            <p>
+                I use <strong>WhatsApp, email, or Slack</strong> for communication, whichever you prefer.
+                I provide regular updates and am always available to answer questions or
+                brainstorm ideas. I also schedule check-in calls at key milestones to
+                ensure we're aligned on the direction.
+            </p>
+        </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="faq-item reveal reveal--delay-4" role="listitem" data-category="process">
+        <button class="faq-item__question" aria-expanded="false" aria-controls="faq8-answer">
+            <span class="faq-item__question-text">
+                <span class="faq-item__category-tag">Process</span>
+                What if I don't like the initial concepts?
+            </span>
+            <span class="icon" aria-hidden="true"><i class="fa-regular fa-chevron-down"></i></span>
+        </button>
+        <div class="faq-item__answer" id="faq8-answer" role="region">
+            <p>
+                That's completely normal! The initial concepts are a starting point for
+                conversation. I encourage you to share <strong>honest feedback</strong> on what
+                works and what doesn't. I'll use that feedback to pivot and refine
+                until we find a direction you love. If needed, I can explore additional
+                concepts beyond the initial round.
+            </p>
+        </div>
+    </div>
+
+    <!-- ====== CATEGORY: Timeline ====== -->
+
+    <!-- Q9 -->
+    <div class="faq-item reveal reveal--delay-1" role="listitem" data-category="timeline">
+        <button class="faq-item__question" aria-expanded="false" aria-controls="faq9-answer">
+            <span class="faq-item__question-text">
+                <span class="faq-item__category-tag">Timeline</span>
+                How long does a typical project take?
+            </span>
+            <span class="icon" aria-hidden="true"><i class="fa-regular fa-chevron-down"></i></span>
+        </button>
+        <div class="faq-item__answer" id="faq9-answer" role="region">
+            <p>
+                Timelines vary depending on the scope:
+            </p>
+            <ul>
+                <li><strong>Logo Design:</strong> 7-10 business days</li>
+                <li><strong>Brand Identity:</strong> 3-4 weeks</li>
+                <li><strong>Social Media Kit:</strong> 5-10 business days</li>
+                <li><strong>Print Design (brochure/magazine):</strong> 2-3 weeks</li>
+                <li><strong>Full Website UI:</strong> 4-6 weeks</li>
+            </ul>
+            <p>
+                I'll provide a clear timeline at the start of the project and keep you
+                updated on progress at every stage.
+            </p>
+        </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="faq-item reveal reveal--delay-2" role="listitem" data-category="timeline">
+        <button class="faq-item__question" aria-expanded="false" aria-controls="faq10-answer">
+            <span class="faq-item__question-text">
+                <span class="faq-item__category-tag">Timeline</span>
+                Can you handle urgent projects?
+            </span>
+            <span class="icon" aria-hidden="true"><i class="fa-regular fa-chevron-down"></i></span>
+        </button>
+        <div class="faq-item__answer" id="faq10-answer" role="region">
+            <p>
+                Yes, I can accommodate <strong>rush orders</strong> for an additional fee,
+                depending on my current workload. If you have a tight deadline,
+                please mention it during the initial consultation so I can assess
+                feasibility and prioritize your project accordingly.
+            </p>
+        </div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="faq-item reveal reveal--delay-3" role="listitem" data-category="timeline">
+        <button class="faq-item__question" aria-expanded="false" aria-controls="faq11-answer">
+            <span class="faq-item__question-text">
+                <span class="faq-item__category-tag">Timeline</span>
+                What happens if there are delays?
+            </span>
+            <span class="icon" aria-hidden="true"><i class="fa-regular fa-chevron-down"></i></span>
+        </button>
+        <div class="faq-item__answer" id="faq11-answer" role="region">
+            <p>
+                I understand that sometimes life happens. If I foresee any delay
+                on my side, I will <strong>communicate it immediately</strong> and provide a
+                revised timeline. If you need to pause the project for any reason,
+                we can simply resume when you're ready. Flexibility is part of
+                the collaborative process.
+            </p>
+        </div>
+    </div>
+
+    <!-- ====== CATEGORY: Deliverables ====== -->
+
+    <!-- Q12 -->
+    <div class="faq-item reveal reveal--delay-1" role="listitem" data-category="deliverables">
+        <button class="faq-item__question" aria-expanded="false" aria-controls="faq12-answer">
+            <span class="faq-item__question-text">
+                <span class="faq-item__category-tag">Deliverables</span>
+                What file formats will I receive?
+            </span>
+            <span class="icon" aria-hidden="true"><i class="fa-regular fa-chevron-down"></i></span>
+        </button>
+        <div class="faq-item__answer" id="faq12-answer" role="region">
+            <p>
+                You'll receive all standard formats for maximum flexibility:
+            </p>
+            <ul>
+                <li><strong>AI</strong> – Editable source file (Adobe Illustrator)</li>
+                <li><strong>EPS</strong> – Vector format for print and scaling</li>
+                <li><strong>PDF</strong> – High-resolution, print-ready</li>
+                <li><strong>PNG</strong> – Transparent background (web use)</li>
+                <li><strong>JPG</strong> – Standard image format</li>
+                <li><strong>SVG</strong> – Scalable vector for web and app use</li>
+            </ul>
+            <p>
+                For print projects, I provide high-resolution, print-ready PDFs
+                with proper bleed and crop marks.
+            </p>
+        </div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="faq-item reveal reveal--delay-2" role="listitem" data-category="deliverables">
+        <button class="faq-item__question" aria-expanded="false" aria-controls="faq13-answer">
+            <span class="faq-item__question-text">
+                <span class="faq-item__category-tag">Deliverables</span>
+                Do I get the source files?
+            </span>
+            <span class="icon" aria-hidden="true"><i class="fa-regular fa-chevron-down"></i></span>
+        </button>
+        <div class="faq-item__answer" id="faq13-answer" role="region">
+            <p>
+                <strong>Absolutely.</strong> All source files (<strong>AI, PSD, INDD, FIG</strong>)
+                are included in the final delivery so you have <strong>full ownership</strong>
+                and control of your brand assets. You'll never be locked into working
+                with me — the files are yours to use, modify, and share as you wish.
+            </p>
+        </div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="faq-item reveal reveal--delay-3" role="listitem" data-category="deliverables">
+        <button class="faq-item__question" aria-expanded="false" aria-controls="faq14-answer">
+            <span class="faq-item__question-text">
+                <span class="faq-item__category-tag">Deliverables</span>
+                Do you provide brand guidelines?
+            </span>
+            <span class="icon" aria-hidden="true"><i class="fa-regular fa-chevron-down"></i></span>
+        </button>
+        <div class="faq-item__answer" id="faq14-answer" role="region">
+            <p>
+                Yes! For brand identity projects, I provide a <strong>comprehensive brand guide</strong>
+                (PDF) that includes:
+            </p>
+            <ul>
+                <li>Logo usage rules (clear space, minimum size, do's and don'ts)</li>
+                <li>Color palette with hex, RGB, and CMYK values</li>
+                <li>Typography system with font files and usage guidelines</li>
+                <li>Examples of brand applications (stationery, social media, etc.)</li>
+            </ul>
+            <p>
+                This ensures your brand stays consistent across all touchpoints.
+            </p>
+        </div>
+    </div>
+
+    <!-- Q15 -->
+    <div class="faq-item reveal reveal--delay-4" role="listitem" data-category="deliverables">
+        <button class="faq-item__question" aria-expanded="false" aria-controls="faq15-answer">
+            <span class="faq-item__question-text">
+                <span class="faq-item__category-tag">Deliverables</span>
+                Do you provide mockups?
+            </span>
+            <span class="icon" aria-hidden="true"><i class="fa-regular fa-chevron-down"></i></span>
+        </button>
+        <div class="faq-item__answer" id="faq15-answer" role="region">
+            <p>
+                <strong>Yes, always.</strong> I provide high-quality mockups showing your
+                design in real-world applications — business cards, signage, websites,
+                packaging, and more. This helps you visualize the final result and
+                makes presentation to stakeholders much easier.
+            </p>
+        </div>
+    </div>
+
+    <!-- ====== CATEGORY: General ====== -->
+
+    <!-- Q16 -->
+    <div class="faq-item reveal reveal--delay-1" role="listitem" data-category="general">
+        <button class="faq-item__question" aria-expanded="false" aria-controls="faq16-answer">
+            <span class="faq-item__question-text">
+                <span class="faq-item__category-tag">General</span>
+                Do you work with international clients?
+            </span>
+            <span class="icon" aria-hidden="true"><i class="fa-regular fa-chevron-down"></i></span>
+        </button>
+        <div class="faq-item__answer" id="faq16-answer" role="region">
+            <p>
+                <strong>Absolutely.</strong> I work with clients from around the world.
+                Time zones are not an issue — I communicate via email, WhatsApp,
+                and scheduled calls. Payment is accepted via international bank
+                transfer and other secure methods.
+            </p>
+        </div>
+    </div>
+
+    <!-- Q17 -->
+    <div class="faq-item reveal reveal--delay-2" role="listitem" data-category="general">
+        <button class="faq-item__question" aria-expanded="false" aria-controls="faq17-answer">
+            <span class="faq-item__question-text">
+                <span class="faq-item__category-tag">General</span>
+                What industries do you specialize in?
+            </span>
+            <span class="icon" aria-hidden="true"><i class="fa-regular fa-chevron-down"></i></span>
+        </button>
+        <div class="faq-item__answer" id="faq17-answer" role="region">
+            <p>
+                I've worked across a wide range of industries, including:
+            </p>
+            <ul>
+                <li><strong>Technology</strong> – SaaS, fintech, AI startups</li>
+                <li><strong>Health &amp; Wellness</strong> – skincare, fitness, nutrition</li>
+                <li><strong>Food &amp; Beverage</strong> – premium packaging, restaurant branding</li>
+                <li><strong>Lifestyle &amp; Fashion</strong> – apparel, accessories, beauty</li>
+                <li><strong>Education</strong> – course branding, institutional design</li>
+            </ul>
+            <p>
+                I adapt my style to suit each brand's unique personality and audience.
+            </p>
+        </div>
+    </div>
+
+    <!-- Q18 -->
+    <div class="faq-item reveal reveal--delay-3" role="listitem" data-category="general">
+        <button class="faq-item__question" aria-expanded="false" aria-controls="faq18-answer">
+            <span class="faq-item__question-text">
+                <span class="faq-item__category-tag">General</span>
+                How do I get started?
+            </span>
+            <span class="icon" aria-hidden="true"><i class="fa-regular fa-chevron-down"></i></span>
+        </button>
+        <div class="faq-item__answer" id="faq18-answer" role="region">
+            <p>
+                Getting started is easy:
+            </p>
+            <ul>
+                <li>Click the <strong>"Let's Talk"</strong> button anywhere on the site</li>
+                <li>Fill in your details and a brief description of your project</li>
+                <li>I'll reach out within <strong>6 hours</strong> to schedule a free consultation</li>
+                <li>We'll discuss your vision, timeline, and budget</li>
+                <li>I'll provide a detailed proposal and quote</li>
+            </ul>
+            <p>
+                I'm excited to hear about your project and explore how we can
+                create something iconic together.
+            </p>
+        </div>
+    </div>
+
+</div>
+
+<!-- ============================================================
+NO RESULTS
+============================================================ -->
+<div class="faq-no-results" id="noResults" role="status" aria-live="polite">
+    <div class="faq-no-results__icon" aria-hidden="true">
+        <i class="fa-regular fa-compass"></i>
+    </div>
+    <h3 class="faq-no-results__title">No matching questions found</h3>
+    <p class="faq-no-results__message">
+        Try adjusting your search or filter to find what you're looking for.
+    </p>
+    <button class="faq-no-results__reset" id="resetFAQ" aria-label="Reset all filters and search">
+        <i class="fa-regular fa-rotate-right" aria-hidden="true"></i>
+        Reset All
+    </button>
+</div>
+
+</div>
+</section>
+
+<!-- ============================================================
+CTA SECTION
+============================================================ -->
+<section class="section section--alt cta-section" id="cta" aria-label="Call to action">
+    <div class="container">
+        <div class="cta-section__inner reveal">
+            <h2 class="cta-section__title">
+                Still have <span class="highlight">questions</span>?
+            </h2>
+            <p class="cta-section__subtitle">
+                I'm here to help. Whether you need clarity on pricing, process,
+                or project scope — reach out and let's talk.
+            </p>
+            <div class="cta-section__actions">
+                <a href="contact.html" class="btn btn--primary">
+                    <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+                    <span>Contact Me</span>
+                </a>
+                <a href="services.html" class="btn btn--secondary">
+                    <i class="fa-regular fa-list" aria-hidden="true"></i>
+                    View Services
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+FOOTER
+============================================================ -->
+<footer class="footer" role="contentinfo" aria-label="Site footer">
+    <div class="container">
+        <div class="footer__grid">
+            <div class="footer__brand">
+                <a href="index.html" class="footer__logo" aria-label="HP_ART — Homepage">
+                    <img 
+                    src="assets/images/logo.png" 
+                    alt="HP ART Logo" 
+                    class="navbar__logo-image" 
+                    width="40" 
+                    height="40"
+                    aria-hidden="true">
+                    HP_ART
+                </a>
+                <p class="footer__tagline">Crafting iconic brands for the next generation. Where strategy meets visual impact.</p>
+                <span class="footer__location">
+                    <i class="fa-regular fa-location-dot" aria-hidden="true"></i>
+                    Kosgoda, Sri Lanka
+                </span>
+            </div>
+
+            <div>
+                <h4 class="footer__heading">Quick Links</h4>
+                <ul class="footer__links" role="list">
+                    <li role="listitem"><a href="index.html" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Home</a></li>
+                    <li role="listitem"><a href="about.html" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> About</a></li>
+                    <li role="listitem"><a href="portfolio.html" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Portfolio</a></li>
+                    <li role="listitem"><a href="services.html" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Services</a></li>
+                    <li role="listitem"><a href="contact.html" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer__heading">Services</h4>
+                <ul class="footer__links" role="list">
+                    <li role="listitem"><a href="services.html#logo" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Logo Design</a></li>
+                    <li role="listitem"><a href="services.html#brand" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Brand Identity</a></li>
+                    <li role="listitem"><a href="services.html#print" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Print Design</a></li>
+                    <li role="listitem"><a href="services.html#social" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Social Media</a></li>
+                </ul>
+            </div>
+
+            <div class="footer__newsletter">
+                <h4 class="footer__heading">Stay Connected</h4>
+                <div class="footer__social" role="list" aria-label="Social media links">
+                    <a href="https://www.facebook.com/share/18TJGMPvNk/" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                        <span class="tooltip">Facebook</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/hirusha-praveen-bb4028347" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                        <span class="tooltip">LinkedIn</span>
+                    </a>
+                    <a href="https://github.com/hirushapraveen-hp" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="GitHub">
+                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                        <span class="tooltip">GitHub</span>
+                    </a>
+                    <a href="https://wa.me/94754431282" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="WhatsApp">
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                        <span class="tooltip">WhatsApp</span>
+                    </a>
+                    <a href="https://dribbble.com/" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="Dribbble">
+                        <i class="fa-brands fa-dribbble" aria-hidden="true"></i>
+                        <span class="tooltip">Dribbble</span>
+                    </a>
+                    <a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="Behance">
+                        <i class="fa-brands fa-behance" aria-hidden="true"></i>
+                        <span class="tooltip">Behance</span>
+                    </a>
+                </div>
+                <p>Subscribe for design insights &amp; updates.</p>
+                <form class="footer__newsletter-form" id="newsletterForm" novalidate>
+                    <input type="email" class="footer__newsletter-input" id="newsletterInput" placeholder="Enter your email" aria-label="Email address for newsletter" required />
+                    <button type="submit" class="footer__newsletter-btn" id="newsletterBtn">
+                        <i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Subscribe
+                    </button>
+                </form>
+                <div class="footer__newsletter-message" id="newsletterMessage" role="status" aria-live="polite"></div>
+            </div>
+        </div>
+
+        <div class="footer__bottom">
+            <p class="footer__copyright">
+                &copy; 2026 HP ART — Crafted with <span class="heart" aria-hidden="true">❤️</span> in Sri Lanka
+            </p>
+            <div class="footer__legal">
+                <a href="#" class="footer__legal-link">Privacy Policy</a>
+                <a href="#" class="footer__legal-link">Terms of Service</a>
+                <a href="/sitemap.xml" class="footer__legal-link">Sitemap</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+</div><!-- /main-content -->
+
+<!-- ============================================================
+BACK TO TOP BUTTON
+============================================================ -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top of page">
+    <svg class="back-to-top__svg" viewBox="0 0 56 56" aria-hidden="true">
+        <defs>
+            <linearGradient id="backToTopGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#00E5FF" />
+                <stop offset="50%" stop-color="#4F8CFF" />
+                <stop offset="100%" stop-color="#8A5CFF" />
+            </linearGradient>
+        </defs>
+        <circle class="back-to-top__svg-background" cx="28" cy="28" r="24" />
+        <circle class="back-to-top__svg-progress" id="progressRing" cx="28" cy="28" r="24" stroke-dasharray="150.8" stroke-dashoffset="150.8" />
+    </svg>
+    <span class="back-to-top__inner">
+        <span class="back-to-top__icon">
+            <i class="fa-regular fa-arrow-up" aria-hidden="true"></i>
+        </span>
+    </span>
+    <span class="back-to-top__tooltip" aria-hidden="true">Back to Top</span>
+</button>
+
+<!-- ============================================================
+JAVASCRIPT
+============================================================ -->
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/loader.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

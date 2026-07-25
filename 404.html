@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — HP_ART | Page Not Found</title>
+    <meta name="description" content="Oops! The page you're looking for doesn't exist. Let's get you back to the design magic." />
+    <meta name="robots" content="noindex, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hp-art.com/404.html" />
+    <meta property="og:title" content="404 — HP_ART | Page Not Found" />
+    <meta property="og:description" content="Oops! The page you're looking for doesn't exist. Let's get you back to the design magic." />
+    <meta property="og:image" content="https://hp-art.com/assets/images/og-images/og-404.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="HP_ART" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@hp_art" />
+    <meta name="twitter:creator" content="@hp_art" />
+    <meta name="twitter:title" content="404 — HP_ART | Page Not Found" />
+    <meta name="twitter:description" content="Oops! The page you're looking for doesn't exist. Let's get you back to the design magic." />
+    <meta name="twitter:image" content="https://hp-art.com/assets/images/og-images/og-404.jpg" />
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://hp-art.com/404.html" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="assets/images/favicon/site.webmanifest" />
+
+    <!-- Google Fonts Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Critical CSS -->
+    <style>
+        /* Critical: Prevent flash of unstyled content, ensure loading screen shows */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0B0B0F;
+            color: #FFFFFF;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0B0B0F;
+            transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                visibility 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: opacity, visibility;
+        }
+        .loader--hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .loader__content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            padding: 48px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+        }
+        .loader__logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 2.8rem;
+            color: #FFFFFF;
+            letter-spacing: -0.02em;
+            animation: logoPulse 2.4s ease-in-out infinite;
+        }
+        .loader__logo-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #8A5CFF, #4F8CFF);
+            color: #FFFFFF;
+            font-size: 1.5rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .loader__logo-sub {
+            font-weight: 400;
+            color: #B8BCCB;
+            font-size: 0.9rem;
+        }
+        .loader__progress {
+            width: 100%;
+            max-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        .loader__progress-bar {
+            width: 100%;
+            height: 3px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            overflow: hidden;
+        }
+        .loader__progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #00E5FF, #4F8CFF, #8A5CFF);
+            background-size: 300% 100%;
+            animation: progressGradient 2s ease-in-out infinite;
+            transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        @keyframes progressGradient {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+        @keyframes logoPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.85; transform: scale(0.98); }
+        }
+        .loader__progress-text {
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 0.8rem;
+            color: #6A6A8A;
+            letter-spacing: 0.06em;
+            font-variant-numeric: tabular-nums;
+        }
+        .loader__progress-text .percentage {
+            color: #00E5FF;
+            font-weight: 600;
+        }
+        .loader__status {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            color: #6A6A8A;
+            min-height: 24px;
+        }
+        .loader__status .highlight {
+            color: #00E5FF;
+            font-weight: 500;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .loader__logo,
+            .loader__progress-fill {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+            .loader__progress-fill {
+                transition-duration: 0.01ms !important;
+            }
+        }
+        .skip-link {
+            position: absolute;
+            top: -100%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 24px;
+            background: #00E5FF;
+            color: #0B0B0F;
+            border-radius: 0 0 8px 8px;
+            z-index: 10000;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            text-decoration: none;
+            transition: top 0.2s;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+    </style>
+
+    <!-- Non-critical CSS (async load) -->
+    <link rel="preload" as="style" href="assets/css/style.css" onload="this.rel='stylesheet'" />
+    <noscript>
+        <link rel="stylesheet" href="assets/css/style.css" />
+    </noscript>
+
+</head>
+<body>
+
+    <!-- ============================================================
+    SKIP LINK
+    ============================================================ -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- ============================================================
+    LOADING SCREEN
+    ============================================================ -->
+    <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Page loading">
+        <div class="loader__content">
+            <div class="loader__logo" aria-hidden="true">
+                <span class="loader__logo-icon">✦</span>
+                HP_ART
+                <span class="loader__logo-sub">| Hirusha</span>
+            </div>
+            <div class="loader__progress">
+                <div class="loader__progress-bar">
+                    <div class="loader__progress-fill" id="progressFill"></div>
+                </div>
+                <div class="loader__progress-text">
+                    Loading <span class="percentage" id="progressText">0%</span>
+                </div>
+            </div>
+            <div class="loader__status" id="statusMessage">
+                <span class="highlight">✦</span> Preparing the experience...
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    PAGE CONTENT
+    ============================================================ -->
+    <div id="main-content">
+
+        <!-- ============================================================
+        NAVBAR
+        ============================================================ -->
+        <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+            <div class="container navbar__inner">
+                <a href="/" class="navbar__logo" aria-label="HP_ART — Homepage">
+                    <img 
+                    src="assets/images/logo.png" 
+                    alt="HP ART Logo" 
+                    class="navbar__logo-image" 
+                    width="40" 
+                    height="40"
+                    aria-hidden="true">
+                    HP ART
+                    <span class="navbar__logo-sub">| Creative Graphic Designer</span>
+                </a>
+
+                <button class="navbar__toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </button>
+
+                <ul class="navbar__links" id="navLinks" role="menubar">
+                    <li role="none"><a href="/" class="navbar__link" role="menuitem">Home</a></li>
+                    <li role="none"><a href="about.html" class="navbar__link" role="menuitem">About</a></li>
+                    <li role="none"><a href="portfolio.html" class="navbar__link" role="menuitem">Portfolio</a></li>
+                    <li role="none"><a href="services.html" class="navbar__link" role="menuitem">Services</a></li>
+                    <li role="none"><a href="contact.html" class="navbar__link navbar__link--cta" role="menuitem">
+                            <i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Let's Talk
+                        </a></li>
+                </ul>
+            </div>
+
+            <!-- Mobile Menu Overlay -->
+            <div class="navbar__mobile-overlay" id="mobileOverlay" aria-hidden="true"></div>
+
+            <!-- Mobile Menu Panel -->
+            <div class="navbar__mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-labelledby="mobileMenuHeading">
+                <h2 id="mobileMenuHeading" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0;">
+                    Mobile Navigation Menu
+                </h2>
+                <a href="/" class="navbar__mobile-link">
+                    <i class="fa-regular fa-house" aria-hidden="true"></i> Home
+                </a>
+                <a href="about.html" class="navbar__mobile-link">
+                    <i class="fa-regular fa-user" aria-hidden="true"></i> About
+                </a>
+                <a href="portfolio.html" class="navbar__mobile-link">
+                    <i class="fa-regular fa-grid-2" aria-hidden="true"></i> Portfolio
+                </a>
+                <a href="services.html" class="navbar__mobile-link">
+                    <i class="fa-regular fa-list" aria-hidden="true"></i> Services
+                </a>
+                <a href="contact.html" class="navbar__mobile-link navbar__mobile-link--cta">
+                    <i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Let's Talk
+                </a>
+                <p class="navbar__mobile-close-hint">
+                    <i class="fa-regular fa-keyboard" aria-hidden="true"></i>
+                    Press <kbd>Esc</kbd> to close
+                </p>
+            </div>
+        </nav>
+
+        <!-- ============================================================
+        404 ERROR PAGE — Full Viewport
+        ============================================================ -->
+        <section class="error-page" id="error-page" aria-label="404 error page" role="main">
+
+            <!-- ============================================================
+            AURORA BACKGROUND
+            ============================================================ -->
+            <div class="error-page__aurora" aria-hidden="true">
+                <div class="error-page__aurora-layer error-page__aurora-layer--1"></div>
+                <div class="error-page__aurora-layer error-page__aurora-layer--2"></div>
+                <div class="error-page__aurora-layer error-page__aurora-layer--3"></div>
+                <div class="error-page__aurora-layer error-page__aurora-layer--4"></div>
+                <div class="error-page__aurora-layer error-page__aurora-layer--5"></div>
+            </div>
+
+            <!-- Grain texture -->
+            <div class="error-page__grain" aria-hidden="true"></div>
+
+            <!-- ============================================================
+            CONTENT — Centered Glass Card
+            ============================================================ -->
+            <div class="error-page__content">
+
+                <!-- ============================================================
+                ILLUSTRATION — CSS Art with animated 404
+                ============================================================ -->
+                <div class="error-page__illustration" aria-hidden="true">
+                    <!-- Rotating rings -->
+                    <div class="error-page__illustration-ring"></div>
+                    <div class="error-page__illustration-ring error-page__illustration-ring--reverse"></div>
+
+                    <!-- Floating shapes -->
+                    <div class="error-page__float-shape error-page__float-shape--1"></div>
+                    <div class="error-page__float-shape error-page__float-shape--2"></div>
+                    <div class="error-page__float-shape error-page__float-shape--3"></div>
+
+                    <!-- Background icon -->
+                    <span class="error-page__illustration-icon">
+                        <i class="fa-regular fa-compass"></i>
+                    </span>
+
+                    <!-- 404 Text -->
+                    <span class="error-page__illustration-404">404</span>
+                </div>
+
+                <!-- ============================================================
+                TEXT
+                ============================================================ -->
+                <div class="error-page__badge">
+                    <span class="error-page__badge-dot" aria-hidden="true"></span>
+                    Error 404
+                </div>
+
+                <h1 class="error-page__title">
+                    Looks like you've wandered into the <span class="highlight">void</span>.
+                </h1>
+
+                <p class="error-page__message">
+                    The page you're looking for doesn't exist or has been moved.
+                    Let's get you back to where the design magic happens.
+                </p>
+
+                <!-- ============================================================
+                ACTIONS
+                ============================================================ -->
+                <div class="error-page__actions">
+                    <a href="/" class="btn btn--primary">
+                        <i class="fa-regular fa-house" aria-hidden="true"></i>
+                        <span>Go Home</span>
+                    </a>
+                    <a href="portfolio.html" class="btn btn--secondary">
+                        <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                        <span>View Portfolio</span>
+                    </a>
+                </div>
+
+                <!-- ============================================================
+                SEARCH
+                ============================================================ -->
+                <div class="error-page__search" role="search">
+                    <i class="fa-regular fa-magnifying-glass error-page__search-icon" aria-hidden="true"></i>
+                    <input
+                    type="text"
+                    class="error-page__search-input"
+                    id="errorSearch"
+                    placeholder="Search the site..."
+                    aria-label="Search the site"
+                    autocomplete="off"
+                    />
+                    <button class="error-page__search-btn" id="errorSearchBtn" aria-label="Search">
+                        <i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ============================================================
+        FOOTER
+        ============================================================ -->
+        <footer class="footer" role="contentinfo" aria-label="Site footer">
+            <div class="container">
+                <div class="footer__grid">
+                    <div class="footer__brand">
+                        <a href="/" class="footer__logo" aria-label="HP_ART — Homepage">
+                            <span class="footer__logo-icon" aria-hidden="true">✦</span>
+                            HP_ART
+                        </a>
+                        <p class="footer__tagline">Crafting iconic brands for the next generation. Where strategy meets visual impact.</p>
+                        <span class="footer__location">
+                            <i class="fa-regular fa-location-dot" aria-hidden="true"></i>
+                            Kosgoda, Sri Lanka
+                        </span>
+                    </div>
+
+                    <div>
+                        <h4 class="footer__heading">Quick Links</h4>
+                        <ul class="footer__links" role="list">
+                            <li role="listitem"><a href="/" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Home</a></li>
+                            <li role="listitem"><a href="about.html" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> About</a></li>
+                            <li role="listitem"><a href="portfolio.html" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Portfolio</a></li>
+                            <li role="listitem"><a href="services.html" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Services</a></li>
+                            <li role="listitem"><a href="contact.html" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="footer__heading">Services</h4>
+                        <ul class="footer__links" role="list">
+                            <li role="listitem"><a href="services.html#logo" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Logo Design</a></li>
+                            <li role="listitem"><a href="services.html#brand" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Brand Identity</a></li>
+                            <li role="listitem"><a href="services.html#print" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Print Design</a></li>
+                            <li role="listitem"><a href="services.html#social" class="footer__link"><i class="fa-regular fa-chevron-right" aria-hidden="true"></i> Social Media</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer__newsletter">
+                        <h4 class="footer__heading">Stay Connected</h4>
+                        <div class="footer__social" role="list" aria-label="Social media links">
+                            <a href="https://www.facebook.com/share/18TJGMPvNk/" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="Facebook">
+                                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                                <span class="tooltip">Facebook</span>
+                            </a>
+                            <a href="https://www.linkedin.com/in/hirusha-praveen-bb4028347" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="LinkedIn">
+                                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                                <span class="tooltip">LinkedIn</span>
+                            </a>
+                            <a href="https://github.com/hirushapraveen-hp" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="GitHub">
+                                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                <span class="tooltip">GitHub</span>
+                            </a>
+                            <a href="https://wa.me/94754431282" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="WhatsApp">
+                                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                                <span class="tooltip">WhatsApp</span>
+                            </a>
+                            <a href="https://dribbble.com/" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="Dribbble">
+                                <i class="fa-brands fa-dribbble" aria-hidden="true"></i>
+                                <span class="tooltip">Dribbble</span>
+                            </a>
+                            <a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer" class="footer__social-link" role="listitem" aria-label="Behance">
+                                <i class="fa-brands fa-behance" aria-hidden="true"></i>
+                                <span class="tooltip">Behance</span>
+                            </a>
+                        </div>
+                        <p>Subscribe for design insights &amp; updates.</p>
+                        <form class="footer__newsletter-form" id="newsletterForm" novalidate>
+                            <input type="email" class="footer__newsletter-input" id="newsletterInput" placeholder="Enter your email" aria-label="Email address for newsletter" required />
+                            <button type="submit" class="footer__newsletter-btn" id="newsletterBtn">
+                                <i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Subscribe
+                            </button>
+                        </form>
+                        <div class="footer__newsletter-message" id="newsletterMessage" role="status" aria-live="polite"></div>
+                    </div>
+                </div>
+
+                <div class="footer__bottom">
+                    <p class="footer__copyright">
+                        &copy; 2026 HP_ART — Crafted with <span class="heart" aria-hidden="true">❤️</span> in Sri Lanka
+                    </p>
+                    <div class="footer__legal">
+                        <a href="#" class="footer__legal-link">Privacy Policy</a>
+                        <a href="#" class="footer__legal-link">Terms of Service</a>
+                        <a href="/sitemap.xml" class="footer__legal-link">Sitemap</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div><!-- /main-content -->
+
+    <!-- ============================================================
+    BACK TO TOP BUTTON
+    ============================================================ -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top of page">
+        <svg class="back-to-top__svg" viewBox="0 0 56 56" aria-hidden="true">
+            <defs>
+                <linearGradient id="backToTopGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#00E5FF" />
+                    <stop offset="50%" stop-color="#4F8CFF" />
+                    <stop offset="100%" stop-color="#8A5CFF" />
+                </linearGradient>
+            </defs>
+            <circle class="back-to-top__svg-background" cx="28" cy="28" r="24" />
+            <circle class="back-to-top__svg-progress" id="progressRing" cx="28" cy="28" r="24" stroke-dasharray="150.8" stroke-dashoffset="150.8" />
+        </svg>
+        <span class="back-to-top__inner">
+            <span class="back-to-top__icon">
+                <i class="fa-regular fa-arrow-up" aria-hidden="true"></i>
+            </span>
+        </span>
+        <span class="back-to-top__tooltip" aria-hidden="true">Back to Top</span>
+    </button>
+
+    <!-- ============================================================
+    JAVASCRIPT
+    ============================================================ -->
+    
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/loader.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
